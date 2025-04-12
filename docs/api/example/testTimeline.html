@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Current Week Anime Updates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .day {
+            margin-bottom: 20px;
+        }
+        .anime {
+            margin-left: 20px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .anime img {
+            width: 100px;
+            height: 140px;
+            margin-right: 15px;
+            border-radius: 5px;
+        }
+        .anime h3 {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Current Week Anime Updates</h1>
+    <div id="output"></div>
+
+    <script>
+        async function fetchCurrentSeasonAnime() {
+            const query = `
+                query {
+                    Page(page: 1, perPage: 50) {
+                        media(season: SPRING, seasonYear: 2025, type: ANIME) {
+                            title {
+                                romaji
+                            }
+                            coverImage {
+                                large
+                            }
+                            airingSchedule {
+                                edges {
+                                    node {
+                                        id
+                                        airingAt
+                                        episode
+                                        mediaId
+                                        media {
+                                            title {
+                                                romaji
+                                            }
+                                            episodes
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            `;
+
+            try {
+                const response = await fetch('https://graphql.anilist.co', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await response.json();
+                displayAnimeUpdates(data.data.Page.media);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                document.getElementById('output').innerText = 'Error fetching data';
+            }
+        }
+
+        function displayAnimeUpdates(animeList) {
+            const output = document.getElementById('output');
+            const today = new Date();
+            const endOfWeek = new Date(today);
+            endOfWeek.setDate(today.getDate() + 7); // Set to 7 days from today
+            const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const animeByDay = {};
+
+            // Initialize the animeByDay object
+            for (let i = 0; i < 7; i++) {
+                const currentDate = new Date(today);
+                currentDate.setDate(today.getDate() + i);
+                const dayName = daysOfWeek[currentDate.getUTCDay()];
+                animeByDay[dayName] = [];
+            }
+
+            // Organize anime by airing day
+            animeList.forEach(anime => {
+                anime.airingSchedule.edges.forEach(edge => {
+                    const airingDate = new Date(edge.node.airingAt * 1000);
+                    if (airingDate >= today && airingDate <= endOfWeek) { // Only include the next 7 days
+                        const dayName = daysOfWeek[airingDate.getUTCDay()]; // Get the day of the week
+                        animeByDay[dayName].push({
+                            title: anime.title.romaji,
+                            episode: edge.node.episode,
+                            airingAt: airingDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                            date: airingDate.toLocaleDateString(), // Get the date in MM/DD/YYYY format
+                            coverImage: anime.coverImage.large // Get the cover image
+                        });
+                    }
+                });
+            });
+
+            // Display the anime updates starting from today
+            for (let i = 0; i < 7; i++) {
+                const currentDate = new Date(today);
+                currentDate.setDate(today.getDate() + i);
+                const dayName = daysOfWeek[currentDate.getUTCDay()];
+                if (animeByDay[dayName].length > 0) {
+                    const dayDiv = document.createElement('div');
+                    dayDiv.classList.add('day');
+                    dayDiv.innerHTML = `<h2>${dayName} (${animeByDay[dayName][0].date})</h2>`;
+                    animeByDay[dayName].forEach(anime => {
+                        const animeDiv = document.createElement('div');
+                        animeDiv.classList.add('anime');
+                        animeDiv.innerHTML = `
+                            <img src="${anime.coverImage}" alt="${anime.title}">
+                            <div>
+                                <h3>${anime.title} - Episode ${anime.episode}</h3>
+                                <p>Airing at: ${anime.airingAt}</p>
+                            </div>
+                        `;
+                        dayDiv.appendChild(animeDiv);
+                    });
+                    output.appendChild(dayDiv);
+                }
+            }
+        }
+
+        // Fetch current season anime on page load
+        fetchCurrentSeasonAnime();
+    </script>
+</body>
+</html>
