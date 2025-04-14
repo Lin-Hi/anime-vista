@@ -8,6 +8,8 @@
 
 ```text
 anime-vista/
+├── .firebase/
+│   └── ...
 ├── .husky/
 │   ├── _/
 │   │   └── ...
@@ -25,8 +27,17 @@ anime-vista/
 │   │   └── ...
 │   └── dev-guide/
 │       └── ...
+├── functions/
+│   ├── build/
+│   │   └── server/
+│   │       └── index.js
+│   ├── .gitignore
+│   ├── index.js
+│   └── package.json
 ├── public/
 │   └── vite.svg
+├── scripts/
+│   └── copySSR.mjs
 ├── src/
 │   ├── app/
 │   │   └── store.js
@@ -79,21 +90,29 @@ anime-vista/
 │       │   └── ...
 │       ├── Rank/
 │       │   └── ...
-│       ├── Search/
-│       │   └── ...
-│       ├── App.css
-│       ├── App.jsx
-│       ├── index.css
-│       └── main.jsx
+│       └── Search/
+│           └── ...
 ├── .env
+├── .firebaserc
 ├── .gitignore
+├── commitlint.config.cjs
 ├── eslint.config.js
+├── firebase.json
 ├── index.html
 ├── package.json
 ├── package-lock.json
+├── react-router.config.js
 ├── README.md
+├── README.zh-CN.md
 └── vite.config.js
 ```
+
+---
+
+### 📁 `.firebase/`
+
+该目录为 Firebase CLI 在初始化项目和部署时自动生成的本地缓存目录，主要用于存储与 Firebase Hosting 相关的临时文件，应被
+`.gitignore` 排除。
 
 ---
 
@@ -102,7 +121,8 @@ anime-vista/
 用于配置 Git Hooks，配合 [Husky](https://typicode.github.io/husky/) 工具自动化执行特定 Git 操作前的校验逻辑，提升代码质量。
 
 - [`_/`](../../.husky/_/): Husky 内部生成的辅助脚本目录，通常包含环境变量初始化逻辑，不需要手动修改。
-- [`commit-msg`](../../.husky/commit-msg): 在每次提交时触发，调用 `commitlint` 检查提交信息是否符合 Angular 提交规范，防止提交不规范的记录。
+- [`commit-msg`](../../.husky/commit-msg): 在每次提交时触发，调用 `commitlint` 检查提交信息是否符合 Angular
+  提交规范，防止提交不规范的记录。
 
 Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用了 `commit-msg` 用于校验提交格式。
 
@@ -120,7 +140,8 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
 
 ### 📁 `build/`
 
-服务端渲染（SSR）构建输出目录，包含客户端和服务端构建产物。该目录由 `react-router build` （该项目内配置为 `npm run build`）命令生成，部署应用时需依赖此目录。
+服务端渲染（SSR）构建输出目录，包含客户端和服务端构建产物。
+该目录由 `react-router build` （该项目内配置为 `npm run build`）命令生成，部署应用时需依赖此目录。
 
 - `build/client/`：浏览器端可访问的静态资源（JS、CSS、图片等），由 Vite 编译而成
 - `build/server/`：服务器端用于响应请求的 SSR 模块，入口为 `build/server/index.js`
@@ -128,7 +149,7 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
 
 ---
 
-### 📁 docs/
+### 📁 `docs/`
 
 存放文档资料，如架构说明、组件说明、API 文档等。
 
@@ -140,7 +161,14 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
 
 ---
 
-### 📁 public/
+### 📁 `functions/` 目录
+
+该目录用于存放 Firebase Cloud Functions 相关代码，由 Firebase 部署命令（`firebase deploy`）打包上传至 Cloud Functions，并作为
+SSR 服务的后端逻辑执行环境。
+
+---
+
+### 📁 `public/`
 
 用于存放不会被构建工具（Vite/Webpack）处理的静态资源的文件夹。所有放在这里的资源会在打包时原样复制到最终构建目录中，并通过根路径 /
 直接访问。
@@ -156,7 +184,19 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
 
 ---
 
-### 📁 src/
+### 📁 `scripts/`
+
+该目录存放项目构建与部署过程中使用的自定义 Node.js 脚本，属于开发者工具目录。该目录下的脚本通常不参与项目运行，但能提升自动化与部署效率。
+
+目前包含的文件有：
+
+- [`copySSR.mjs`](../../scripts/copySSR.mjs)：构建完成后自动将 `build/server/` 中的服务端产物复制到
+  `functions/build/server/`，用于 Firebase Functions 的部署。该脚本会自动识别当前操作系统（Windows 或
+  macOS/Linux），并执行适配的复制命令，确保跨平台兼容性。
+
+---
+
+### 📁 `src/`
 
 前端源代码主目录，所有 React 相关代码、资源与业务逻辑均存放于此。
 
@@ -178,13 +218,13 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
     - 处理复杂业务流程（例如分页、请求数据、组合多个状态）
     - 视图组件通过调用 Presenter 中的方法来间接修改状态
 
-#### 📁 src/app/
+#### 📁 `src/app/`
 
 全局配置目录，包括：
 
 - [`store.js`](../../src/app/store.js)：Redux Store 配置
 
-#### 📁 src/assets/
+#### 📁 `src/assets/`
 
 用于存放由 React 组件引用的资源，例如图片、图标、字体等。构建工具会自动对这些资源进行打包、压缩、版本控制等优化。
 
@@ -204,7 +244,7 @@ import loading from '../assets/loading.gif';
 
 📌 该目录禁止存放直接被 [`index.html`](../../index.html) 使用的图像资源，它们应被放于 [`public/`](../../public)。
 
-#### 📁 src/components/
+#### 📁 `src/components/`
 
 可复用组件集合，按功能模块进一步划分子目录：
 
@@ -213,7 +253,7 @@ import loading from '../assets/loading.gif';
   `IntroCard`](../../src/components/card/IntroCard.jsx) 组件
 - [`layout/`](../../src/components/layout)：布局相关组件，如 `TopBar`、`SideBar` 等
 
-#### 📁 src/firebase/
+#### 📁 `src/firebase/`
 
 封装与 Firebase 平台交互的所有逻辑，统一管理配置、认证与数据库操作，避免在组件或 presenter 中直接调用 Firebase API，符合
 “关注点分离” 的架构原则。
@@ -225,7 +265,7 @@ import loading from '../assets/loading.gif';
 
 - [`db.js`](../../src/firebase/db.js): 封装与 Firestore 数据库交互的函数，如增删改查、获取收藏番剧、提交用户数据等。
 
-#### 📁 src/models/
+#### 📁 `src/models/`
 
 负责管理全局状态，按业务模块进一步划分子文件夹：
 
@@ -240,13 +280,13 @@ import loading from '../assets/loading.gif';
 
 该目录下子文件夹按主题命名，使用小写字母，优先考虑可读性，不一定与页面名称相同
 
-#### 📁 src/presenters/
+#### 📁 `src/presenters/`
 
 中间业务逻辑调度层，协调 View 与 Model 之间的交互，保证解耦。
 
 一个页面有且只有一个 Presenter，负责该页面的所有业务逻辑。
 
-#### 📁 src/routes/
+#### 📁 `src/routes/`
 
 集中管理 React Router 路由系统的所有核心文件。该目录下文件用于配置项目的页面结构、入口组件与客户端初始化，支持服务端渲染（SSR）和路由预加载。
 
@@ -257,11 +297,11 @@ import loading from '../assets/loading.gif';
 - [`entry.client.jsx`](../../src/routes/entry.client.jsx): 客户端入口文件，用于挂载 React 应用并初始化 React Router
   的客户端导航逻辑，结合 `hydrateRoot` 实现 SSR 客户端激活。
 
-#### 📁 src/styles/
+#### 📁 `src/styles/`
 
 全局样式，仅包含一个文件 [`global.css`](../../src/styles/global.css)。
 
-#### 📁 src/views/
+#### 📁 `src/views/`
 
 页面级视图组件，每个子目录对应一个页面，子目录按照页面名称命名，首字母大写。
 
@@ -320,6 +360,7 @@ import loading from '../assets/loading.gif';
 | [`react-router.config.js`](../../react-router.config.js) | React Router 配置文件，用于自定义路由构建逻辑（如定义入口文件、SSR 模式、构建路径等）              |
 | [`README.md`](../../README.md)                           | 项目说明文档，介绍项目用途、运行方式、使用技术等（对外/对内说明）                                |
 | [`README.zh-CN.md`](../../README.zh-CN.md)               | 中文版项目说明文档，方便中文用户理解项目结构和使用方式，内容与 `README.md` 英文版相对应               |
-| [`server.js`](../../server.js)                           | Express 服务器入口，用于处理 React Router 的 SSR 渲染请求，实现服务端生成 HTML 内容       |
 | [`vite.config.js`](../../vite.config.js)                 | Vite 构建工具的配置文件，配置别名、代理、插件等内容                                     |
+| [`.firebaserc`](../../.firebaserc)                       | Firebase 项目配置文件，记录当前项目关联的 Firebase 项目 ID 和别名，用于部署时识别目标项目         |
+| [`firebase.json`](../../firebase.json)                   | Firebase Hosting 和 Functions 的部署配置文件，定义部署目录、重写规则、函数入口等           |
 

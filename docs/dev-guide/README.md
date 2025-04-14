@@ -71,55 +71,63 @@ is not compliant, the commit will be rejected with suggested corrections.
 > ✅ It is recommended to branch off from `dev` for any new feature development and merge back into `dev` upon
 > completion.
 
+
 ## 🧭 Routing System Structure
 
-React Router provides a declarative routing configuration similar to Remix. Page structures are defined in `routes.js`
-using the `route()` and `index()` functions, and each route is bound to a corresponding Presenter. Each Presenter
-handles the business logic and view rendering of a full page, following the MVP (Model-View-Presenter) architecture.
+React Router provides a Remix-style declarative routing configuration. Page structures are defined using the `route()` and `index()` functions in `routes.js`, and each route is bound to a corresponding page Presenter. Each Presenter manages the business logic and view rendering for an entire page, following the MVP (Model-View-Presenter) architecture.
 
-- [`src/routes/routes.js`](../../src/routes/routes.js): Defines the global routing structure. Each route maps to a page
-  Presenter (e.g., `HomePresenter`, `DetailsPresenter`,
-  etc.).
+- [`src/routes/routes.js`](../../src/routes/routes.js): Defines the overall routing structure of the app. Each route maps to a page Presenter such as `HomePresenter`, `DetailsPresenter`, etc.
+- [`src/routes/root.jsx`](../../src/routes/root.jsx): Global layout component that includes the persistent TopBar and SideBar, and renders child pages via `<Outlet />`.
+- [`src/routes/entry.client.jsx`](../../src/routes/entry.client.jsx): Client entry point that handles React hydration in the browser, mounting the entire routing system.
 
-- [`src/routes/root.jsx`](../../src/routes/root.jsx): The global layout component that defines persistent UI elements
-  like `TopBar` and `SideBar`, and renders child routes
-  using `<Outlet />`.
-
-- [`src/routes/entry.client.jsx`](../../src/routes/entry.client.jsx): The client entry point that handles React
-  hydration in the browser and mounts the routing system for SSR activation.
-
-To ensure clear separation of concerns, routing logic is centralized in the `src/routes/` directory, while page behavior
-is handled in `presenters/` and UI styles are maintained in `views/`.
+To ensure clear separation of concerns, routing logic is centralized under the `src/routes/` directory, page-level logic is handled by `presenters/`, and view styling is maintained in the `views/` directory.
 
 ## 🌐 Server-Side Rendering (SSR)
 
-Server-Side Rendering (SSR) refers to rendering React components into HTML on the server side before sending them to the
-browser. This reduces white screen time before the client loads, improves initial load speed, and enhances SEO
-friendliness.
+Server-Side Rendering (SSR) refers to rendering React components into HTML strings on the server side and sending them to the browser. This helps avoid blank screens during initial load, improves first paint speed, and enhances SEO performance.
 
-This project implements SSR using the built-in support from React Router v7 (via `@react-router/express`) in combination
-with Express.js:
+This project leverages SSR support built into React Router v7, combined with Express to render HTML per route. The build process uses the `react-router build` command to simultaneously generate client and server bundles:
 
-- [`server.js`](../../server.js): The Express server entry point. Uses `createRequestHandler` to load SSR output from
-  `build/server/index.js`, and
-  dynamically renders HTML based on the incoming route.
+- [`react-router.config.js`](../../react-router.config.js): Configures SSR build mode, entry files, and output paths.
+- [`vite.config.js`](../../vite.config.js): Integrates the `@react-router/dev/vite` plugin to assist in generating both client and server builds.
+- [`package.json`](../../package.json): Defines build commands:
+    - `react-router build`: Executes the SSR build process.
+    - `node scripts/copySSR.mjs`: Runs the `copySSR` script to copy SSR artifacts into Firebase Cloud Functions’ deployment directory.
 
-- [`react-router.config.js`](../../react-router.config.js): Declares this as an SSR project and sets the routes
-  directory.
+After the build, two key directories are generated:
 
-- [`vite.config.js`](../../vite.config.js): Integrates the `@react-router/dev/vite` plugin to generate both client and
-  server build outputs.
+- `.react-router/`: Cache directory for intermediate build artifacts.
+- `build/`: Final output directory
+    - `build/client/`: Static assets for browser loading.
+    - `build/server/`: Server-side rendering entry module, including `index.js` to handle route responses.
 
-- [`package.json`](../../package.json): Includes dependencies such as `@react-router/express`, `@react-router/dev`, and
-  `react-router`. Uses `npm run build` to run the SSR build process.
+The built `build/server/index.js` is automatically copied to the Firebase Cloud Functions deployment path `functions/build/server/` via [`scripts/copySSR.mjs`](../../scripts/copySSR.mjs), enabling SSR deployment on the hosting platform.
 
-The build process generates two key output directories:
+## ☁️ Firebase Hosting Deployment (`firebase deploy`)
 
-- `.react-router/`: A cache directory used internally by the build system for analyzing and transforming routes.
+The project uses Firebase for unified hosting and SSR backend deployment. The full deployment workflow is as follows:
 
-- `build/`: The final build output.
-    - `build/client/`: Static assets for the browser (JS, CSS, images, etc.)
-    - `build/server/`: Server modules, including `index.js` as the entry point for handling routing on the server
+```bash
+npm run build         # Build both client and server outputs, and copy them to the Functions deployment directory
+cd functions
+npm install           # Install dependencies required for Cloud Functions (mandatory)
+cd ..
+firebase deploy       # Deploy to Firebase Hosting + Cloud Functions
+```
 
-SSR shares the same routing configuration as client-side rendering, reducing development and deployment complexity.
-It is ideal for production environments where performance and user experience are critical.
+### Why is `npm install` in `functions/` required?
+
+Since Firebase Functions is an independently executed subproject, its dependencies (e.g., `express`, `@react-router/express`) are defined in `functions/package.json`.
+
+After the build artifacts are copied, `npm install` must be run within the `functions/` directory to ensure all required modules are present for deployment. Skipping this step will lead to errors like “missing modules” or “failed to load SSR handler”.
+
+### Deployment Configuration Files:
+
+- [`firebase.json`](../../firebase.json): Defines hosting directory (`build/client/`) and rewrite rules (e.g., route all requests to the SSR entry).
+- [`.firebaserc`](../../.firebaserc): Records the current Firebase project ID and aliases for use with the CLI.
+- [`functions/index.js`](../../functions/index.js): Entry point for the SSR service deployed to Cloud Functions, which imports the route handler from `build/server/index.js`.
+- [`functions/package.json`](../../functions/package.json): Defines dependencies and runtime settings (e.g., Node.js version) for Cloud Functions.
+
+After the initial successful deployment, the project can be accessed via Firebase Hosting at: https://anime-vista.web.app/
+
+> 🔐 If you encounter a `403 Forbidden` error on first access, ensure anonymous access to the SSR function is enabled via Google Cloud Console or `gcloud`.
