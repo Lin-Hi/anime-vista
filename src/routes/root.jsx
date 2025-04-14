@@ -4,30 +4,39 @@ import {
     Outlet,
     Scripts,
     ScrollRestoration,
-} from 'react-router'
-import TopBar from '../components/layout/TopBar'
-import SideBar from '../components/layout/SideBar'
+} from 'react-router';
+import TopBar from '../components/layout/TopBar';
+import SideBar from '../components/layout/SideBar';
+import { Provider } from 'react-redux';
+import store from '../app/store';
+import '../styles/global.css';
 
 export function Layout({ children }) {
     return (
-        <>
-            <Meta />
-            <Links />
+        <Provider store={store}>
+            <html lang="en">
+            <head>
+                <Meta />
+                <Links />
+            </head>
             <body>
-            <TopBar />
-            <div className="main-container">
-                <SideBar />
-                <main className="content">
-                    {children}
-                    <ScrollRestoration />
-                    <Scripts />
-                </main>
+            <div className="app-container">
+                <TopBar />
+                <div className="main-layout">
+                    <SideBar />
+                    <main className="page-content">
+                        {children}
+                        <ScrollRestoration />
+                        <Scripts />
+                    </main>
+                </div>
             </div>
             </body>
-        </>
-    )
+            </html>
+        </Provider>
+    );
 }
 
 export default function Root() {
-    return <Outlet />
+    return <Outlet />;
 }
