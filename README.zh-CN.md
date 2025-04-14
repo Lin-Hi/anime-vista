@@ -52,14 +52,16 @@ HTML 内容，减少白屏等待，更适合在生产环境中部署。
 
 ## 🛠️ 技术栈
 
-|  类别   | 选择                         |
-|:-----:|:---------------------------|
-| 前端框架  | React                      |
-| SPA路由 | React Router               |
-| 服务端渲染 | React Router SSR + Express |
-| 状态管理  | Redux Toolkit              |
-| 表单管理  | React Hook Form            |
-|  持久化  | Firebase Firestore         |
-| 用户认证  | Firebase Authentication    |
-| 接口通信  | Fetch API                  |
-| UI设计  | Figma                      |
+|   类别   | 选择                                 |
+|:------:|:-----------------------------------|
+|  前端框架  | React                              |
+| SPA 路由 | React Router                       |
+| 服务端渲染  | React Router SSR + Express         |
+|  状态管理  | Redux Toolkit                      |
+|  表单管理  | React Hook Form                    |
+|  持久化   | Firebase Firestore                 |
+|  用户认证  | Firebase Authentication            |
+|  接口通信  | Fetch API                          |
+| UI 设计  | Figma                              |
+|  部署方式  | Firebase Hosting + Cloud Functions |
+| 云运行环境  | Google Cloud Run（由 Firebase 调用）    |

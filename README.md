@@ -59,14 +59,16 @@ For more detailed designs and usage instructions, please refer to the documents 
 
 ## 🛠️ Tech Stack
 
-|       Category        | Choice                     |
-|:---------------------:|:---------------------------|
-|       Frontend        | React                      |
-|      SPA Routing      | React Router               |
-| Server-Side Rendering | React Router SSR + Express |
-|      State Mgmt       | Redux Toolkit              |
-|     Form Handling     | React Hook Form            |
-|      Persistence      | Firebase Firestore         |
-|    Authentication     | Firebase Authentication    |
-|     API Requests      | Fetch API                  |
-|       UI Design       | Figma                      |
+|         Category          | Choice                                 |
+|:-------------------------:|:---------------------------------------|
+|         Frontend          | React                                  |
+|        SPA Routing        | React Router                           |
+|   Server-Side Rendering   | React Router SSR + Express             |
+|        State Mgmt         | Redux Toolkit                          |
+|       Form Handling       | React Hook Form                        |
+|        Persistence        | Firebase Firestore                     |
+|      Authentication       | Firebase Authentication                |
+|       API Requests        | Fetch API                              |
+|         UI Design         | Figma                                  |
+|        Deployment         | Firebase Hosting + Cloud Functions     |
+| Cloud Runtime Environment | Google Cloud Run (invoked by Firebase) |
