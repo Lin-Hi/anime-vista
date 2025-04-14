@@ -146,3 +146,7 @@ dist-ssr
 # React Router build output
 build/
 .react-router/
+
+# Firebase cache
+.firebase/hosting.*
+

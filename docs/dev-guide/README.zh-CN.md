@@ -68,34 +68,75 @@ Related to #1234
 
 > ✅ 所有新功能建议从 `dev` 分支拉出新分支进行开发，完成后合并回 `dev`。
 
-
 ## 🧭 路由系统结构
 
-React Router 提供了类似 Remix 的声明式路由配置，使用 `routes.js` 中的 `route()` 和 `index()` 函数定义页面结构，并与各页面的 Presenter 进行绑定。每个 Presenter 负责一整个页面的业务逻辑与视图展示（符合 MVP 架构）。
+React Router 提供了类似 Remix 的声明式路由配置，使用 `routes.js` 中的 `route()` 和 `index()` 函数定义页面结构，并与各页面的
+Presenter 进行绑定。每个 Presenter 负责一整个页面的业务逻辑与视图展示（符合 MVP 架构）。
 
-- [`src/routes/routes.js`](../../src/routes/routes.js)：定义全站的路由结构，每条路由对应一个页面 Presenter（如 `HomePresenter`、`DetailsPresenter` 等）。
-- [`src/routes/root.jsx`](../../src/routes/root.jsx)：全局布局组件（Layout），定义了固定存在的 TopBar 和 SideBar，并通过 `<Outlet />` 渲染子页面。
-- [`src/routes/entry.client.jsx`](../../src/routes/entry.client.jsx)：客户端入口文件，用于在浏览器端执行 React Hydration（激活服务端渲染的 HTML），挂载整个路由系统。
+- [`src/routes/routes.js`](../../src/routes/routes.js)：定义全站的路由结构，每条路由对应一个页面 Presenter（如
+  `HomePresenter`、`DetailsPresenter` 等）。
+- [`src/routes/root.jsx`](../../src/routes/root.jsx)：全局布局组件（Layout），定义了固定存在的 TopBar 和 SideBar，并通过
+  `<Outlet />` 渲染子页面。
+- [`src/routes/entry.client.jsx`](../../src/routes/entry.client.jsx)：客户端入口文件，用于在浏览器端执行 React
+  Hydration（激活服务端渲染的 HTML），挂载整个路由系统。
 
-为了保持清晰的职责分离，路由相关逻辑集中在 `src/routes/` 目录中，页面具体内容由 `presenters/` 控制，视图样式在 `views/` 中维护。
-
+为了保持清晰的职责分离，路由相关逻辑集中在 `src/routes/` 目录中，页面具体内容由 `presenters/` 控制，视图样式在 `views/`
+中维护。
 
 ## 🌐 服务端渲染（SSR）
 
-服务端渲染（Server Side Rendering）指在服务端就将 React 组件渲染为 HTML 字符串返回给浏览器，避免客户端加载前白屏等待，提升首屏加载速度，同时对搜索引擎更友好。
+服务端渲染（Server Side Rendering）指在服务端将 React 组件直接渲染为 HTML 字符串返回给浏览器，避免客户端白屏等待、提升首屏加载速度，并改善
+SEO 效果。
 
-本项目使用 React Router v7 内建的 SSR 支持（通过 `@react-router/express`）配合 Express.js 实现 SSR：
+本项目基于 React Router v7 内建的 SSR 支持，配合 Express 实现路由级 HTML 渲染。构建流程通过 `react-router build`
+命令一次性生成客户端和服务端产物：
 
-- [`server.js`](../../server.js)：Express 服务器入口，使用 `createRequestHandler` 加载 `build/server/index.js` 的 SSR 产物，实现根据路由动态渲染 HTML。
-- [`react-router.config.js`](../../react-router.config.js)：声明这是一个 SSR 项目，并设置路由目录。
-- [`vite.config.js`](../../vite.config.js)：集成 `@react-router/dev/vite` 插件，生成完整的客户端和服务端构建产物。
-- [`package.json`](../../package.json)：依赖中引入了 `@react-router/express`、`@react-router/dev`、`react-router` 等 SSR 所需组件，并通过 `npm run build` 执行 SSR 构建流程。
+- [`react-router.config.js`](../../react-router.config.js)：配置 SSR 构建模式、路由入口文件、构建输出路径。
+- [`vite.config.js`](../../vite.config.js)：集成 `@react-router/dev/vite` 插件，辅助生成双端构建内容。
+- [`package.json`](../../package.json)：通过 `npm run build` 执行的具体内容：
+    - `react-router build`：执行 SSR 构建。
+    - `node scripts/copySSR.mjs`：执行 `copySSR` 脚本，将 SSR 产物复制到 Firebase Cloud Functions 的部署目录。
 
-构建后会生成两个关键目录：
-- `.react-router/`：构建缓存目录，用于内部分析与转换 routes
+构建完成后，会生成两个关键目录：
+
+- `.react-router/`：构建缓存目录，存放内部中间产物。
 - `build/`：最终构建产物
-    - `build/client/`：客户端静态资源
-    - `build/server/`：服务端模块，包括 `index.js` 作为服务器的路由响应入口
+    - `build/client/`：静态资源，供浏览器加载。
+    - `build/server/`：SSR 服务端入口模块，包括 `index.js`，用于响应路由请求。
 
-SSR 与客户端渲染共享相同的路由配置，以降低了开发/部署复杂度，适用于性能和体验要求较高的生产场景。
+构建后的 `build/server/index.js` 会通过 [`scripts/copySSR.mjs`](../../scripts/copySSR.mjs) 自动复制至 Firebase Cloud
+Functions 的部署目录 `functions/build/server/`，以支持托管平台的 SSR 部署。
+
+## ☁️ Firebase 托管部署（firebase deploy）
+
+项目使用 Firebase 托管部署，实现一站式前端与 SSR 后端发布流程。完整部署流程如下：
+
+```bash
+npm run build         # 构建前后端产物并复制至 Functions 部署目录
+cd functions
+npm install           # 安装 Cloud Functions 所需依赖（必需）
+cd ..
+firebase deploy       # 部署至 Firebase Hosting + Cloud Functions
+```
+
+### 为什么需要单独 `npm install`？
+
+由于 Firebase Functions 是一个独立运行的子项目，其依赖（如 `express`、`@react-router/express` 等）定义在
+`functions/package.json` 中。
+
+构建产物被复制进去后，必须在 `functions/` 目录下执行 `npm install`，确保 Cloud Functions 部署时有完整依赖，否则部署时会出现
+“missing modules” 或 “failed to load SSR handler” 等错误。
+
+### 部署相关配置说明：
+
+- [`firebase.json`](../../firebase.json)：定义托管目录（如 `build/client/`）、重写规则（如所有请求代理到 SSR 入口）。
+- [`.firebaserc`](../../.firebaserc)：记录当前 Firebase 项目 ID 及别名，供 CLI 工具使用。
+- [`functions/index.js`](../../functions/index.js)：部署到 Cloud Functions 的 SSR 服务入口，会引入 `build/server/index.js`
+  中导出的路由处理函数。
+- [`functions/package.json`](../../functions/package.json)：定义 Cloud Functions 环境所需依赖及运行时（Node.js）版本。
+
+首次部署成功后，可通过 Firebase 提供的托管域名访问：https://anime-vista.web.app/
+
+> 🔐 若首次访问报错 `403 Forbidden`，请确保已通过 Google Cloud Console 或 `gcloud` 为 SSR 函数开放匿名访问权限。
+
 
