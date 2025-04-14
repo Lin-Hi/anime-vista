@@ -1,0 +1,40 @@
+/* src/components/layout/SearchBar.css */
+
+.search-bar {
+    width: 100%;
+    max-width: 720px;
+    min-width: 360px;
+    height: 60px;
+    border-radius: 28px;
+    background: var(--Schemes-Surface-Container-High, #ECE6F0);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 8px;
+}
+
+.search-icon {
+    font-size: 24px;
+    color: var(--Schemes-On-Surface-Variant, #49454F);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif;
+    color: var(--Schemes-On-Surface-Variant, #49454F);
+    outline: none;
+}
+
+.search-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.search-button .material-icons {
+    font-size: 24px;
+    color: var(--Schemes-On-Surface-Variant, #49454F);
+}

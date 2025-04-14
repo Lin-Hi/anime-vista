@@ -4,11 +4,17 @@
 
 ## 🎬 项目简介
 
-**Anime Vista** 是一个基于 React 构建的单页应用（SPA），旨在为用户提供清晰、丰富的当季新番导视体验。项目以高可用性与良好用户体验为目标，集成了番剧推荐、时间线展示、筛选搜索、排行榜、收藏夹、番剧详情等核心功能，支持用户登录与个性化互动。
+**Anime Vista** 是一个基于 React
+构建的单页应用（SPA），旨在为用户提供清晰、丰富的当季新番导视体验。项目以高可用性与良好用户体验为目标，集成了番剧推荐、时间线展示、筛选搜索、排行榜、收藏夹、番剧详情等核心功能，支持用户登录与个性化互动。
 
-本项目采用 Model-View-Presenter（MVP）架构，使用 Redux Toolkit 管理全局状态，集成 Firebase 实现后端持久化与用户认证，前端原型由 Figma 设计，并在实际开发中严格保持一致性。
+本项目采用 Model-View-Presenter（MVP）架构，使用 Redux Toolkit 管理全局状态，集成 Firebase 实现后端持久化与用户认证，前端原型由
+Figma 设计，并在实际开发中严格保持一致性。
+
+本项目还支持服务端渲染（SSR，Server-Side Rendering），通过 React Router 的官方框架模式构建，提升页面加载速度与搜索引擎友好性。在首次访问时，服务端会提前生成完整的
+HTML 内容，减少白屏等待，更适合在生产环境中部署。
 
 用户可以通过 Anime Vista：
+
 - 浏览当前季度的番剧列表与时间线视图
 - 使用多条件筛选功能查找感兴趣的番剧
 - 查看热门作品排行榜
@@ -38,7 +44,7 @@
 | [architecture](docs/architecture/README.zh-CN.md) | 项目架构概述、MVC/MVP解释、各层职责（View/Presenter/Model）说明 |
 |                    components                     | 主要组件介绍，文件路径、用途说明，复用组件说明                       |
 |                       state                       | Redux 状态结构、每个 slice 的职责与数据结构说明                |
-|                        api                        | 与后端 API 的通信方式（包括 fetch 封装、常见接口结构）             |
+|          [api](docs/api/README.zh-CN.md)          | 与后端 API 的通信方式（包括 fetch 封装、常见接口结构）             |
 |                     firebase                      | Firebase 配置说明：auth、firestore使用方式              |
 |                      routing                      | 页面路由结构说明（React Router使用方式、各页面路径）              |
 |    [dev-guide](docs/dev-guide/README.zh-CN.md)    | 如何启动项目、调试、提交规范、分支策略等开发者说明                     |
@@ -46,13 +52,16 @@
 
 ## 🛠️ 技术栈
 
-|  类别   | 选择                      |
-|:-----:|:------------------------|
-| 前端框架  | React                   |
-| SPA路由 | React Router            |
-| 状态管理  | Redux Toolkit           |
-| 表单管理  | React Hook Form         |
-|  持久化  | Firebase Firestore      |
-| 用户认证  | Firebase Authentication |
-| 接口通信  | Fetch API               |
-| UI设计  | Figma                   |
+|   类别   | 选择                                 |
+|:------:|:-----------------------------------|
+|  前端框架  | React                              |
+| SPA 路由 | React Router                       |
+| 服务端渲染  | React Router SSR + Express         |
+|  状态管理  | Redux Toolkit                      |
+|  表单管理  | React Hook Form                    |
+|  持久化   | Firebase Firestore                 |
+|  用户认证  | Firebase Authentication            |
+|  接口通信  | Fetch API                          |
+| UI 设计  | Figma                              |
+|  部署方式  | Firebase Hosting + Cloud Functions |
+| 云运行环境  | Google Cloud Run（由 Firebase 调用）    |

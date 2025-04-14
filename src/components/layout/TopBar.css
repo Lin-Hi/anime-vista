@@ -1,0 +1,35 @@
+/* src/components/layout/TopBar.css */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    background-color: #FEF7FF;
+    /*border-bottom: 1px solid #ccc;*/
+}
+
+.topbar-logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #1D1B20;
+    height: 60px;
+    align-content: center;
+}
+
+.topbar-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-search input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.user-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
