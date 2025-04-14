@@ -6,18 +6,32 @@
 
 前端UI与项目文件对应关系详见 [`relationship.pptx`](./relationship.pptx)。
 
-```txt
+```text
 anime-vista/
+├── .husky/
+│   ├── _/
+│   │   └── ...
+│   └── commit-msg
+├── .react-router/
+│   └── ...
+├── build/
+│   └── ...
 ├── docs/
-│   └── architecture.md
+│   ├── api/
+│   │   └── ...
+│   ├── architecture/
+│   │   └── ...
+│   ├── contribution/
+│   │   └── ...
+│   └── dev-guide/
+│       └── ...
 ├── public/
 │   └── vite.svg
 ├── src/
 │   ├── app/
-│   │   ├── router.jsx
 │   │   └── store.js
 │   ├── assets/
-│   │   └── react.svg
+│   │   └── loading.gif
 │   ├── components/
 │   │   ├── card/
 │   │   │   └── ...
@@ -44,6 +58,10 @@ anime-vista/
 │   │       └── ...
 │   ├── presenters/
 │   │   └── ...
+│   ├── routes/
+│   │   ├── entry.client.jsx
+│   │   ├── root.jsx
+│   │   └── routes.jsx
 │   ├── styles/
 │   │   └── global.css
 │   └── views/
@@ -76,6 +94,37 @@ anime-vista/
 ├── README.md
 └── vite.config.js
 ```
+
+---
+
+### 📁 `.husky/`
+
+用于配置 Git Hooks，配合 [Husky](https://typicode.github.io/husky/) 工具自动化执行特定 Git 操作前的校验逻辑，提升代码质量。
+
+- [`_/`](../../.husky/_/): Husky 内部生成的辅助脚本目录，通常包含环境变量初始化逻辑，不需要手动修改。
+- [`commit-msg`](../../.husky/commit-msg): 在每次提交时触发，调用 `commitlint` 检查提交信息是否符合 Angular 提交规范，防止提交不规范的记录。
+
+Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用了 `commit-msg` 用于校验提交格式。
+
+---
+
+### 📁 `.react-router/`
+
+由 `@react-router/dev` 在构建过程中自动生成的缓存目录，包含路由模块的构建中间状态与临时产物。
+
+- 通常不需要手动修改或查看
+- 会在每次执行 `react-router build` （该项目内配置为 `npm run build`） 时重新生成
+- 已加入 `.gitignore`
+
+---
+
+### 📁 `build/`
+
+服务端渲染（SSR）构建输出目录，包含客户端和服务端构建产物。该目录由 `react-router build` （该项目内配置为 `npm run build`）命令生成，部署应用时需依赖此目录。
+
+- `build/client/`：浏览器端可访问的静态资源（JS、CSS、图片等），由 Vite 编译而成
+- `build/server/`：服务器端用于响应请求的 SSR 模块，入口为 `build/server/index.js`
+- 无需手动修改，已加入 `.gitignore`
 
 ---
 
@@ -133,7 +182,6 @@ anime-vista/
 
 全局配置目录，包括：
 
-- [`router.jsx`](../../src/app/router.jsx)：React Router 路由配置
 - [`store.js`](../../src/app/store.js)：Redux Store 配置
 
 #### 📁 src/assets/
@@ -143,7 +191,7 @@ anime-vista/
 引用方式通常是使用 import 语句，例如：
 
 ```js
-import loading from '../assets/loading.jpg';
+import loading from '../assets/loading.gif';
 
 <img src={loading} alt="loading"/>;
 ```
@@ -198,6 +246,17 @@ import loading from '../assets/loading.jpg';
 
 一个页面有且只有一个 Presenter，负责该页面的所有业务逻辑。
 
+#### 📁 src/routes/
+
+集中管理 React Router 路由系统的所有核心文件。该目录下文件用于配置项目的页面结构、入口组件与客户端初始化，支持服务端渲染（SSR）和路由预加载。
+
+- [`routes.js`](../../src/routes/routes.js): 使用 `@react-router/dev` 提供的声明式路由 API 定义所有页面的路由结构。每个
+  route 指向一个对应的 Presenter，实现解耦与逻辑分离。
+- [`root.jsx`](../../src/routes/root.jsx): 顶层布局组件（Layout），包含 `TopBar`、`SideBar` 等全局组件，并通过 `<Outlet />`
+  渲染子路由内容。
+- [`entry.client.jsx`](../../src/routes/entry.client.jsx): 客户端入口文件，用于挂载 React 应用并初始化 React Router
+  的客户端导航逻辑，结合 `hydrateRoot` 实现 SSR 客户端激活。
+
 #### 📁 src/styles/
 
 全局样式，仅包含一个文件 [`global.css`](../../src/styles/global.css)。
@@ -220,7 +279,8 @@ import loading from '../assets/loading.jpg';
 - `[前缀]View.jsx` ：一般只有一个。
 
   若页面存在切换视图，则会一个`[页面名]View.jsx`作为主视图，若干`[页面名][子视图后缀]View.jsx`
-  作为子视图，主视图判断当前展示哪个页面。目前有多视图文件的页面有：[`Current/`](../../src/views/Current) 和 [`Me/`](../../src/views/Me)。
+  作为子视图，主视图判断当前展示哪个页面。目前有多视图文件的页面有：[`Current/`](../../src/views/Current) 和 [
+  `Me/`](../../src/views/Me)。
 
 - `components/`：仅在该页面内使用的组件，其内部可以存在子目录和若干文件，文件和子目录必须首字母大写，其余命名规则有负责该页面的开发者决定。
 
@@ -244,27 +304,22 @@ import loading from '../assets/loading.jpg';
     │   └── CurrentView.module.css      # 仅用于 CurrentView.jsx 组件的 CSS 模块文件
     ```
 
-其余文件：
-
-- `main.jsx`：应用入口，渲染根组件
-- `App.jsx`：主容器组件，内含：
-    - [`TopBar`](../../src/components/layout/TopBar.jsx)
-    - [`SideBar`](../../src/components/layout/SideBar.jsx)
-    - 各 Presenter
-- `App.css`, `index.css`：项目主样式文件
-
 ---
 
 ### 📄 根目录其他文件说明
 
-| 文件名                                            | 内容介绍                                                             |
-|------------------------------------------------|:-----------------------------------------------------------------|
-| [`.env`](../../.env)                           | 环境变量配置文件，用于存放私密信息（如 Firebase API Key 等），可通过 `import.meta.env` 使用 |
-| [`.gitignore`](../../.gitignore)               | Git 忽略文件清单，列出哪些文件/文件夹在提交时不应被包含（如 `node_modules`、`.env` 等）        |
-| [`eslint.config.js`](../../eslint.config.js)   | ESLint 配置文件，用于定义代码风格和语法检查规则，保持团队代码一致性                            |
-| [`index.html`](../../index.html)               | 应用的 HTML 入口文件，Vite 会将 React 应用注入到这里的 `<div id="root">` 中         |
-| [`package.json`](../../package.json)           | Node 项目配置文件，定义了项目依赖、脚本命令、元信息等                                    |
-| [`package-lock.json`](../../package-lock.json) | 依赖锁定文件，记录了确切版本，保证团队间安装依赖一致                                       |
-| [`README.md`](../../README.md)                 | 项目说明文档，介绍项目用途、运行方式、使用技术等（对外/对内说明）                                |
-| [`vite.config.js`](../../vite.config.js)       | Vite 构建工具的配置文件，配置别名、代理、插件等内容                                     |
+| 文件名                                                      | 内容介绍                                                             |
+|----------------------------------------------------------|:-----------------------------------------------------------------|
+| [`.env`](../../.env)                                     | 环境变量配置文件，用于存放私密信息（如 Firebase API Key 等），可通过 `import.meta.env` 使用 |
+| [`.gitignore`](../../.gitignore)                         | Git 忽略文件清单，列出哪些文件/文件夹在提交时不应被包含（如 `node_modules`、`.env` 等）        |
+| [`commitlint.config.cjs`](../../commitlint.config.cjs)   | Commitlint 配置文件，配合 Husky 检查 Git 提交信息是否符合 Angular 提交规范，提升提交规范性    |
+| [`eslint.config.js`](../../eslint.config.js)             | ESLint 配置文件，用于定义代码风格和语法检查规则，保持团队代码一致性                            |
+| [`index.html`](../../index.html)                         | 应用的 HTML 入口文件，Vite 会将 React 应用注入到这里的 `<div id="root">` 中         |
+| [`package.json`](../../package.json)                     | Node 项目配置文件，定义了项目依赖、脚本命令、元信息等                                    |
+| [`package-lock.json`](../../package-lock.json)           | 依赖锁定文件，记录了确切版本，保证团队间安装依赖一致                                       |
+| [`react-router.config.js`](../../react-router.config.js) | React Router 配置文件，用于自定义路由构建逻辑（如定义入口文件、SSR 模式、构建路径等）              |
+| [`README.md`](../../README.md)                           | 项目说明文档，介绍项目用途、运行方式、使用技术等（对外/对内说明）                                |
+| [`README.zh-CN.md`](../../README.zh-CN.md)               | 中文版项目说明文档，方便中文用户理解项目结构和使用方式，内容与 `README.md` 英文版相对应               |
+| [`server.js`](../../server.js)                           | Express 服务器入口，用于处理 React Router 的 SSR 渲染请求，实现服务端生成 HTML 内容       |
+| [`vite.config.js`](../../vite.config.js)                 | Vite 构建工具的配置文件，配置别名、代理、插件等内容                                     |
 
