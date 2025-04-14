@@ -150,3 +150,5 @@ build/
 # Firebase cache
 .firebase/hosting.*
 
+# remove this after whole project is done
+package-lock.json
