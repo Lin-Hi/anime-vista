@@ -3,7 +3,7 @@ import { LoginView } from '../views/LoginRegister/LoginView.jsx';
 import { RegisterView } from '../views/LoginRegister/RegisterView.jsx';
 import "../styles/LoginRegister.css";
 
-export function AuthPresenter() {
+export default function LoginRegisterPresenter() {
     const [isLogin, setIsLogin] = useState(true);
     
     return(
@@ -23,19 +23,6 @@ export function AuthPresenter() {
                 </button>
             </div>
             {isLogin ? <LoginView/> : <RegisterView/>}
-        </div>
-    );
-}
-
-export default function LoginRegisterPresenter() {
-    return (
-        <div style={{
-            border: '1px solid black',
-            padding: '10px',
-            backgroundColor: '#f0f0f0',
-            width: '200px'
-        }}>
-            This is LoginRegisterPresenter
         </div>
     );
 }

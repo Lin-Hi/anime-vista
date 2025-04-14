@@ -11,6 +11,7 @@
     gap: 20px;
 }
 .buttonActive {
+    width:100px;
     background-color: #C3BAD0;
     color: Black;
     border: none;
@@ -19,6 +20,7 @@
     cursor: pointer;
 }
 .buttonInactive {
+    width:100px;
     background-color: #e0e0e0;
     color: #605f61;
     border: none;
@@ -55,11 +57,13 @@
     border: 1px solid #f7f6f6;
 }
 .tableBar {
-    align-items: center;
-    width: 75%;
+    display: flex;
+    justify-content: center; 
+    gap:0px;
+    width: 200px;
     background-color: #e0e0e0;
     border-radius: 5px;
-    padding: 5px 5px;
+    padding: 3px 3px;
 }
 .google-login {
     display: flex;
