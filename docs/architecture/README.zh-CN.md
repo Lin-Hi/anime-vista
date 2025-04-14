@@ -161,7 +161,7 @@ Husky 钩子可扩展为 `pre-commit`、`pre-push` 等，当前项目仅启用�
 
 ---
 
-### 📁 `functions/` 目录
+### 📁 `functions/`
 
 该目录用于存放 Firebase Cloud Functions 相关代码，由 Firebase 部署命令（`firebase deploy`）打包上传至 Cloud Functions，并作为
 SSR 服务的后端逻辑执行环境。
@@ -351,9 +351,11 @@ import loading from '../assets/loading.gif';
 | 文件名                                                      | 内容介绍                                                             |
 |----------------------------------------------------------|:-----------------------------------------------------------------|
 | [`.env`](../../.env)                                     | 环境变量配置文件，用于存放私密信息（如 Firebase API Key 等），可通过 `import.meta.env` 使用 |
+| [`.firebaserc`](../../.firebaserc)                       | Firebase 项目配置文件，记录当前项目关联的 Firebase 项目 ID 和别名，用于部署时识别目标项目         |
 | [`.gitignore`](../../.gitignore)                         | Git 忽略文件清单，列出哪些文件/文件夹在提交时不应被包含（如 `node_modules`、`.env` 等）        |
 | [`commitlint.config.cjs`](../../commitlint.config.cjs)   | Commitlint 配置文件，配合 Husky 检查 Git 提交信息是否符合 Angular 提交规范，提升提交规范性    |
 | [`eslint.config.js`](../../eslint.config.js)             | ESLint 配置文件，用于定义代码风格和语法检查规则，保持团队代码一致性                            |
+| [`firebase.json`](../../firebase.json)                   | Firebase Hosting 和 Functions 的部署配置文件，定义部署目录、重写规则、函数入口等           |
 | [`index.html`](../../index.html)                         | 应用的 HTML 入口文件，Vite 会将 React 应用注入到这里的 `<div id="root">` 中         |
 | [`package.json`](../../package.json)                     | Node 项目配置文件，定义了项目依赖、脚本命令、元信息等                                    |
 | [`package-lock.json`](../../package-lock.json)           | 依赖锁定文件，记录了确切版本，保证团队间安装依赖一致                                       |
@@ -361,6 +363,4 @@ import loading from '../assets/loading.gif';
 | [`README.md`](../../README.md)                           | 项目说明文档，介绍项目用途、运行方式、使用技术等（对外/对内说明）                                |
 | [`README.zh-CN.md`](../../README.zh-CN.md)               | 中文版项目说明文档，方便中文用户理解项目结构和使用方式，内容与 `README.md` 英文版相对应               |
 | [`vite.config.js`](../../vite.config.js)                 | Vite 构建工具的配置文件，配置别名、代理、插件等内容                                     |
-| [`.firebaserc`](../../.firebaserc)                       | Firebase 项目配置文件，记录当前项目关联的 Firebase 项目 ID 和别名，用于部署时识别目标项目         |
-| [`firebase.json`](../../firebase.json)                   | Firebase Hosting 和 Functions 的部署配置文件，定义部署目录、重写规则、函数入口等           |
 

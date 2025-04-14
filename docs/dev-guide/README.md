@@ -71,7 +71,6 @@ is not compliant, the commit will be rejected with suggested corrections.
 > ✅ It is recommended to branch off from `dev` for any new feature development and merge back into `dev` upon
 > completion.
 
-
 ## 🧭 Routing System Structure
 
 React Router provides a Remix-style declarative routing configuration. Page structures are defined using the `route()` and `index()` functions in `routes.js`, and each route is bound to a corresponding page Presenter. Each Presenter manages the business logic and view rendering for an entire page, following the MVP (Model-View-Presenter) architecture.
