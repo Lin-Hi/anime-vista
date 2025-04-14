@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import LoginView from '../views/LoginView';
-import RegisterView from '../views/RegisterView';
-import { signInWithGoogle } from '../models/authentication/loginSlice';
+import { LoginView } from '../views/LoginRegister/LoginView.jsx';
+import { RegisterView } from '../views/LoginRegister/RegisterView.jsx';
+import "../styles/LoginRegister.css";
 
 export function AuthPresenter() {
     const [isLogin, setIsLogin] = useState(true);
     
     return(
-        <div className='container'>
+        <div className='loginRegister-box'>
             <div className='tableBar'>
                 <button
                     onClick={()=> setIsLogin(true)}
@@ -23,13 +23,6 @@ export function AuthPresenter() {
                 </button>
             </div>
             {isLogin ? <LoginView/> : <RegisterView/>}
-            //TODO:complete the Loginview and RegisterView with Login function and Register function
-            <button
-                className='buttonGoogle'
-                onClick={ signInWithGoogle}
-            >
-                Sign in with Google
-            </button>
         </div>
     );
 }
