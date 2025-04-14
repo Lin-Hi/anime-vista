@@ -1,6 +1,11 @@
 import { observable, runInAction } from 'mobx';
 const provider = new GoogleAuthProvider();
-import { auth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword } from '../../firebase/auth.js';
+import { auth } from '../../firebase/auth.js';
+import {
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithEmailAndPassword
+} from 'firebase/auth'
 
 export const loginState = observable({
     error: null,

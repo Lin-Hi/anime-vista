@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import LoginView from '../views/LoginView';
-import RegisterView from '../views/RegisterView';
+import LoginView from '../views/LoginRegister/LoginView.jsx';
+import RegisterView from '../views/LoginRegister/RegisterView.jsx';
 import { signInWithGoogle } from '../models/authentication/loginSlice';
 
 export function AuthPresenter() {
@@ -30,6 +30,19 @@ export function AuthPresenter() {
             >
                 Sign in with Google
             </button>
+        </div>
+    );
+}
+
+export default function LoginRegisterPresenter() {
+    return (
+        <div style={{
+            border: '1px solid black',
+            padding: '10px',
+            backgroundColor: '#f0f0f0',
+            width: '200px'
+        }}>
+            This is LoginRegisterPresenter
         </div>
     );
 }

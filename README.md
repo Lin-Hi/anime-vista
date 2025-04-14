@@ -13,6 +13,11 @@ The project follows a Model-View-Presenter (MVP) architecture, utilizes Redux To
 integrates Firebase for backend persistence and user authentication. The UI design was prototyped in Figma and strictly
 adhered to throughout development for consistency.
 
+This project also supports Server-Side Rendering (SSR), built using React Router's official framework-style
+architecture. SSR improves initial page load performance and enhances SEO (Search Engine Optimization) friendliness. On
+the first request, the server pre-renders the complete HTML content, reducing white screen time and making the
+application more suitable for production deployment.
+
 With Anime Vista, users can:
 
 - Browse the seasonal anime lineup and view release schedules via a timeline
@@ -20,6 +25,9 @@ With Anime Vista, users can:
 - Explore popularity rankings of trending titles
 - Log in and manage a personalized favorites list
 - Dive into detailed information for each anime, including characters and staff
+- Rate and review anime, post social updates, and engage in community interactions
+- And more...
+
 
 This project serves both as a viewing companion for anime enthusiasts and as a comprehensive practice project for
 frontend development, showcasing modern web architecture and development workflows.
@@ -41,26 +49,29 @@ The link is privately maintained by the developers.
 
 For more detailed designs and usage instructions, please refer to the documents in the [`docs/`](./docs) folder:
 
-|                       Topic                       | Description                                                                                        |
-|:-------------------------------------------------:|:---------------------------------------------------------------------------------------------------|
-|    [architecture](docs/architecture/README.md)    | Overview of project architecture, explanation of MVC/MVP, responsibilities of View/Presenter/Model |
-|                    components                     | Introduction to main components, file paths, usage, and reusable components                        |
-|                       state                       | Redux state structure, responsibilities and data structures of each slice                          |
-|                        api                        | Communication with backend API (fetch wrapper, common API patterns)                                |
-|                     firebase                      | Firebase configuration: usage of auth and firestore                                                |
-|                      routing                      | Page routing structure (React Router usage and paths of each page)                                 |
-|       [dev-guide](docs/dev-guide/README.md)       | How to start the project, debugging, commit conventions, branching strategy, etc.                  |
-| [contribution](docs/contribution/README.zh-CN.md) | Responsibilities and development progress of team member                                           |
+|                    Topic                    | Description                                                                                        |
+|:-------------------------------------------:|:---------------------------------------------------------------------------------------------------|
+| [architecture](docs/architecture/README.md) | Overview of project architecture, explanation of MVC/MVP, responsibilities of View/Presenter/Model |
+|                 components                  | Introduction to main components, file paths, usage, and reusable components                        |
+|                    state                    | Redux state structure, responsibilities and data structures of each slice                          |
+|          [api](docs/api/README.md)          | Communication with backend API (fetch wrapper, common API patterns)                                |
+|                  firebase                   | Firebase configuration: usage of auth and firestore                                                |
+|                   routing                   | Page routing structure (React Router usage and paths of each page)                                 |
+|    [dev-guide](docs/dev-guide/README.md)    | How to start the project, debugging, commit conventions, branching strategy, etc.                  |
+| [contribution](docs/contribution/README.md) | Responsibilities and development progress of team member                                           |
 
 ## 🛠️ Tech Stack
 
-|    Category    | Choice                  |
-|:--------------:|:------------------------|
-|    Frontend    | React                   |
-|  SPA Routing   | React Router            |
-|   State Mgmt   | Redux Toolkit           |
-| Form Handling  | React Hook Form         |
-|  Persistence   | Firebase Firestore      |
-| Authentication | Firebase Authentication |
-|  API Requests  | Fetch API               |
-|   UI Design    | Figma                   |
+|         Category          | Choice                                 |
+|:-------------------------:|:---------------------------------------|
+|         Frontend          | React                                  |
+|        SPA Routing        | React Router                           |
+|   Server-Side Rendering   | React Router SSR + Express             |
+|        State Mgmt         | Redux Toolkit                          |
+|       Form Handling       | React Hook Form                        |
+|        Persistence        | Firebase Firestore                     |
+|      Authentication       | Firebase Authentication                |
+|       API Requests        | Fetch API                              |
+|         UI Design         | Figma                                  |
+|        Deployment         | Firebase Hosting + Cloud Functions     |
+| Cloud Runtime Environment | Google Cloud Run (invoked by Firebase) |

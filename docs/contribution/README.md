@@ -2,7 +2,7 @@
 
 # 👥 Developer Role & Progress Documentation
 
-This project involves four team members (Zeng Xianqing, Lin Yuhang, Yang Ruotong, Liu Zhenghao). It follows the
+This project involves four team members (Xianqing Zeng, Yuhang Lin, Ruotong Yang, Zhenghao Liu). It follows the
 Model-View-Presenter (MVP) architecture, integrates Firebase for backend support, and implements frontend development
 based on Figma prototypes.
 
@@ -15,7 +15,8 @@ task list to ensure clear progress tracking and accountability.
    across pages.
 2. **Lin Yuhang** oversees not only frontend pages but also the integration of backend architecture with Firebase, all
    project documentation, and overall project progress.
-3. **Members C and D** focus on implementing page logic and reusable components. They do not need in-depth knowledge of
+3. **Ruotong Yang** and **Zhenghao Liu** focus on implementing page logic and reusable components. They do not need
+   in-depth knowledge of
    the full architecture but should concentrate on effective code delivery.
 4. Page responsibilities and additional duties are distributed to ensure an average workload of approximately 7 to 8
    points per person.
@@ -39,24 +40,48 @@ task list to ensure clear progress tracking and accountability.
 
 | Task                 | Description                                      | Points |
 |----------------------|--------------------------------------------------|--------|
+| Global Components    | Develop components used across multiple pages    | 1      |
 | UI Consistency Check | Unified style adjustment after page completion   | 2.5    |
 | Firebase Backend     | Initialization, Auth, DB abstraction, deployment | 2      |
-| Documentation        | Architecture, component, API, user guide docs    | 2      |
+| Documentation        | Architecture, component, API, user guide docs    | 3      |
 | Routing              | React Router setup and path management           | 1      |
 
 **Total Non-Page Workload: 7.5 pts**
 
 ## 🧩 Task Allocation by Member
 
-| Member        | Page Tasks                                     | Other Duties                                             | Total |
-|---------------|------------------------------------------------|----------------------------------------------------------|-------|
-| Zeng Xianqing | Home (3), Rank (2.5)                           | UI Consistency Check (2.5)                               | 8     |
-| Lin Yuhang    | Details (5)                                    | Firebase Support (2)<br>Documentation (2)<br>Routing (1) | 10    |
-| Yang Ruotong  | Search (3.5), Me (3.5)                         | -                                                        | 7     |
-| Liu Zhenghao  | Current (4), Login/Register (1.5), About (1.5) | -                                                        | 7     |
+| Member        | Page Tasks                                             | Other Duties                                             | Total |
+|---------------|--------------------------------------------------------|----------------------------------------------------------|-------|
+| Xianqing Zeng | Home (3) <br> Rank (2.5) <br> global components (1)    | UI Consistency Check (2.5)                               | 9     |
+| Yuhang Lin    | Details (5)                                            | Firebase Support (2)<br>Documentation (3)<br>Routing (1) | 11    |
+| Ruotong Yang  | Search (3.5) <br> Me (3.5)                             | -                                                        | 7     |
+| Zhenghao Liu  | Current (4) <br> Login/Register (1.5) <br> About (1.5) | -                                                        | 7     |
+
+
+## 📊 Task Progress Tracking
+
+- Xianqing Zeng  
+  - [x] Home Page v1 completed and approved  
+    - Implemented global components: TopBar and SideBar  
+    - Set up global layout in `root.jsx`  
+    - Daily recommendations on Home page can fetch data from AniList API  
+
+- Yuhang Lin  
+  - [x] React Router v7 - Framework mode configured  
+  - [x] Local SSR testing completed  
+  - [x] Firebase deployment completed  
+  - [x] SSR deployment completed, removed local SSR test file (`server.js`)  
+  - [x] Updated router and Firebase-related documentation and project structure  
+
+- Ruotong Yang  
+  - [x] AniList API research completed (Updated API markdown on April 14, 2025 — pending review)  
+  - [ ] Search Page v1 completed — pending review  
+
+- Zhenghao Liu  
+  - [ ] Login Page and Firebase Auth v1 completed — pending review
 
 ## 📌 Additional Notes
 
 Please update this document and inform the team during meetings if any tasks are changed, pages are merged, or new
 features are added.  
-**Last updated:** `2025-04-12`
+**Last updated:** `2025-04-14`
