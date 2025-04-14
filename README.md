@@ -25,6 +25,9 @@ With Anime Vista, users can:
 - Explore popularity rankings of trending titles
 - Log in and manage a personalized favorites list
 - Dive into detailed information for each anime, including characters and staff
+- Rate and review anime, post social updates, and engage in community interactions
+- And more...
+
 
 This project serves both as a viewing companion for anime enthusiasts and as a comprehensive practice project for
 frontend development, showcasing modern web architecture and development workflows.

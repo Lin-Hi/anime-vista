@@ -80,12 +80,30 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
 
 以下是使用公共 API 的页面、功能描述及对应的 GraphQL `query` 和 `variables` 参数样例：
 
-- **[todo]** Current Season – List：获取所有当前季度新番
+- Current Season – List：获取所有当前季度新番
     <details open>
     <summary>query</summary>
     
     ```
-    待补充
+    query {
+        Page(page: 1, perPage: 50) {
+            media(season: SPRING, seasonYear: 2025, type: ANIME) {
+                title {
+                    romaji
+                    english
+                }
+                coverImage {
+                    large
+                }
+                trending
+                startDate {
+                    year
+                    month
+                    day
+                }
+            }
+        }
+    }
     ```
     </details>
 
@@ -93,12 +111,13 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     <summary>variables</summary>
     
     ```
-    待补充
+    {
+        "page": 1,
+        "perPage": 50
+    }
     ```
     </details>
 
-  - todo: 需要获取当前季度所有新番，需要分页获取
-  - todo: Current Season – List 需要获取当前季度所有新番列表的随机项，Ranking-Trending需要按照趋势获取降序排行榜，二者相似也许可以复用
 
 - Current Season – Timeline ：获取当前季度番剧的更新时间
     <details>
@@ -147,12 +166,34 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     - 注：获取结果后需自行排序
     - demo: [testTimeline.html](example/testTimeline.html)
 
-- **[todo]** Home ：获取热门番剧
+- Home ：获取热门番剧
     <details open>
     <summary>query</summary>
 
     ```
-    待补充
+    query {
+        Page(page: 1, perPage: 50) {
+            media(sort: TRENDING, type: ANIME) {
+                id
+                title {
+                    romaji
+                    english
+                }
+                coverImage {
+                    large
+                }
+                description
+                averageScore
+                popularity
+                startDate {
+                    year
+                    month
+                    day
+                }
+                genres
+            }
+        }
+    }
     ```
     </details>
 
@@ -160,27 +201,26 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     <summary>variables</summary>
 
     ```
-    待补充
+    无
     ```
     </details>
 
-    - todo: Home需要获取当前季度热门番剧列表的随机项，Ranking-Trending需要按照趋势获取降序排行榜，二者相似也许可以复用
-    - todo: 需要分页获取
+
     
-- **[todo]** Search：根据用户条件搜索番剧
+- Search：根据用户条件搜索番剧
     <details>
     <summary>query</summary>
 
     ```graphql
-    query {
+    query ($search: String, $genres: [String], $year: Int, $season: MediaSeason, $format: MediaFormat, $status: MediaStatus) {
         Page(page: 1, perPage: 10) {
-            media {
+            media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, status: $status) {
                 id
                 title {
                     romaji
                     english
                 }
-                type
+                genres
                 season
                 seasonYear
                 status
@@ -205,12 +245,65 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     <summary>variables</summary>
 
     ```
-    无
+    {
+        "search": null,
+        "genres": ["Action", "Drama"],
+        "year": null,
+        "season": "SPRING",
+        "format": "TV",
+        "status": "FINISHED"
+    }
     ```
     </details>
 
-    - todo: 搜索条件有，Search(用户输入的字符串，不能为空白符), Genres, Year, Season, Format, Airing Status，后五项为下拉框单选，默认Any。需要在官方文档中看变量的取值范围，以此确定每个筛选条件的可选项是什么。
-    - todo: 在demo里提供这么一个样例：有些筛选条件被设置为特定值，有些为空（即默认Any）。最好五个条件都作为键值对中的`key`出现，`value`为空数组/空字符则表示默认值Any。
+
+    <details>
+    <summary>筛选条件取值范围</summary>
+
+    1. **Genres**：
+        - Action（动作）
+        - Adventure（冒险）
+        - Comedy（喜剧）
+        - Drama（剧情）
+        - Fantasy（奇幻）
+        - Romance（爱情）
+        - Sci-Fi（科幻）
+        - Slice of Life（日常）
+        - Others（其他）
+
+    2. **Year**：
+        - 2025
+        - 2024
+        - 2023
+        - 2022
+        - 2021
+        - 2011-2020
+        - 2000-2010
+        - before 2000
+
+    3. **Season**：
+        - WINTER（冬季）
+        - SPRING（春季）
+        - SUMMER（夏季）
+        - FALL（秋季）
+
+    4. **Format**：
+        - TV（电视动画）
+        - TV_SHORT（短篇电视动画）
+        - MOVIE（电影）
+        - SPECIAL（特别篇）
+        - OVA（原创视频动画）
+        - ONA（原创网络动画）
+        - MUSIC（音乐动画）
+
+    5. **Airing Status**：
+        - FINISHED（已完结）
+        - RELEASING（连载中）
+        - NOT_YET_RELEASED（未发布）
+        - CANCELLED（已取消）
+        - HIATUS（暂停中）
+
+    </details>
     - demo: [testSearch.html](example/testSearch.html)
 
 - Rank ：按 Trending、Rating、Popularity 排序获取排行榜
@@ -354,7 +447,7 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     <summary>variables</summary>
     
     ```json
-    { "id": 1 }
+    { "id": 16498 }
     ```
     </details>
 

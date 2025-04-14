@@ -43,7 +43,7 @@ task list to ensure clear progress tracking and accountability.
 | Global Components    | Develop components used across multiple pages    | 1      |
 | UI Consistency Check | Unified style adjustment after page completion   | 2.5    |
 | Firebase Backend     | Initialization, Auth, DB abstraction, deployment | 2      |
-| Documentation        | Architecture, component, API, user guide docs    | 2      |
+| Documentation        | Architecture, component, API, user guide docs    | 3      |
 | Routing              | React Router setup and path management           | 1      |
 
 **Total Non-Page Workload: 7.5 pts**
@@ -53,12 +53,35 @@ task list to ensure clear progress tracking and accountability.
 | Member        | Page Tasks                                             | Other Duties                                             | Total |
 |---------------|--------------------------------------------------------|----------------------------------------------------------|-------|
 | Xianqing Zeng | Home (3) <br> Rank (2.5) <br> global components (1)    | UI Consistency Check (2.5)                               | 9     |
-| Yuhang Lin    | Details (5)                                            | Firebase Support (2)<br>Documentation (2)<br>Routing (1) | 10    |
+| Yuhang Lin    | Details (5)                                            | Firebase Support (2)<br>Documentation (3)<br>Routing (1) | 11    |
 | Ruotong Yang  | Search (3.5) <br> Me (3.5)                             | -                                                        | 7     |
 | Zhenghao Liu  | Current (4) <br> Login/Register (1.5) <br> About (1.5) | -                                                        | 7     |
+
+
+## 📊 Task Progress Tracking
+
+- Xianqing Zeng  
+  - [x] Home Page v1 completed and approved  
+    - Implemented global components: TopBar and SideBar  
+    - Set up global layout in `root.jsx`  
+    - Daily recommendations on Home page can fetch data from AniList API  
+
+- Yuhang Lin  
+  - [x] React Router v7 - Framework mode configured  
+  - [x] Local SSR testing completed  
+  - [x] Firebase deployment completed  
+  - [x] SSR deployment completed, removed local SSR test file (`server.js`)  
+  - [x] Updated router and Firebase-related documentation and project structure  
+
+- Ruotong Yang  
+  - [x] AniList API research completed (Updated API markdown on April 14, 2025 — pending review)  
+  - [ ] Search Page v1 completed — pending review  
+
+- Zhenghao Liu  
+  - [ ] Login Page and Firebase Auth v1 completed — pending review
 
 ## 📌 Additional Notes
 
 Please update this document and inform the team during meetings if any tasks are changed, pages are merged, or new
 features are added.  
-**Last updated:** `2025-04-12`
+**Last updated:** `2025-04-14`
