@@ -1,12 +1,27 @@
+import React, { useEffect, useState } from "react";
+import CurrentTimelineView from "../views/Current/CurrentTimelineView.jsx";
+import { getCurrentSeasonAnime, groupAnimeByDate } from "../models/current/timelineSlice.js";
+
 export default function CurrentPresenter() {
+    const [animeListByDate, setAnimeListByDate] = useState([]);
+    const [timePointPositions, setTimePointPositions] = useState([]);
+
+    useEffect(() => {
+        getCurrentSeasonAnime().then((animeList) => {
+            const grouped = groupAnimeByDate(animeList);
+            setAnimeListByDate(grouped);
+        });
+    }, []);
+
+    function handleRefsReady(heights) {
+        setTimePointPositions(heights);
+    }
+
     return (
-        <div style={{
-            border: '1px solid black',
-            padding: '10px',
-            backgroundColor: '#f0f0f0',
-            width: '200px'
-        }}>
-            This is CurrentPresenter
-        </div>
+        <CurrentTimelineView
+            animeListByDate={animeListByDate}
+            timePointPositions={timePointPositions}
+            onRefsReady={handleRefsReady}
+        />
     );
 }
