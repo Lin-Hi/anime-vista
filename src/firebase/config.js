@@ -1,9 +1,9 @@
 export const firebaseConfig = {
-    apiKey: "AIzaSyC71VdWriOo-1zXgpUNurMWBRAQemyvUCU",
-    authDomain: "exercise-200ee.firebaseapp.com",
-    projectId: "exercise-200ee",
-    storageBucket: "exercise-200ee.firebasestorage.app",
-    messagingSenderId: "653219306070",
-    appId: "1:653219306070:web:d269ea81f6bbe64f26b9f7",
-    measurementId: "G-T486EG27WJ"
+    apiKey: "AIzaSyAtJPzMeyJBg1Fmi6Eoo7kGuWSp3ta6qRM",
+    authDomain: "test-95fd5.firebaseapp.com",
+    projectId: "test-95fd5",
+    storageBucket: "test-95fd5.firebasestorage.app",
+    messagingSenderId: "169816152925",
+    appId: "1:169816152925:web:2fa6f85d1b9706c61c26b4",
+    measurementId: "G-6T4QDRX8GV"
 };

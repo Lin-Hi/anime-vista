@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import {signInWithGoogle, signInWithEmail, forgetPassword} from '../../models/authentication/loginSlice';
 import {FcGoogle} from 'react-icons/fc';
 import "../../styles/LoginRegister.css";
 
 export function LoginView(){
+    const dispatch = useDispatch();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    async function handleEmailLogin(){
-        await signInWithEmail(email, password);
-    }
-    async function handleGoogleLogin (){
-        await signInWithGoogle();
-    }
     function handleEmailChange(e){
         setEmail(e.target.value);
     }
@@ -23,7 +19,7 @@ export function LoginView(){
         if(!email){
             alert('Please enter your email');
         }else{
-            await forgetPassword(email);
+            dispatch(forgetPassword(email));
             alert('Email has been sent to reset password');
         }
     }
@@ -47,9 +43,9 @@ export function LoginView(){
                 />
             </div>
             <div className="button-form">
-            <button onClick={handleEmailLogin} className="email-login">Login</button>
+            <button onClick = {() => dispatch(signInWithEmail({ email, password }))} className="email-login">Login</button>
 
-            <button onClick={handleGoogleLogin} className="google-login">
+            <button onClick={()=> dispatch(signInWithGoogle())} className="google-login">
                 <FcGoogle size={20} />
                 Login with Google
             </button>

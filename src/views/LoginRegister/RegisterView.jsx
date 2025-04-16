@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { register } from '../../models/authentication/loginSlice';
 import "../../styles/LoginRegister.css";
 
+
 export function RegisterView(){
+    const dispatch = useDispatch();
     const [username, setUsername] = useState(''); //display name in firebase
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -17,7 +20,7 @@ export function RegisterView(){
             alert('Passwords do not match with confirm password');
             return;
         }
-        await register(username, email, password);
+        dispatch(register({ email, password }));
     }
     function handleUsernameChange(e){
         setUsername(e.target.value);
