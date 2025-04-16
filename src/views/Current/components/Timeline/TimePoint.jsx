@@ -8,7 +8,7 @@ export default function TimePoint({ letter, date, weekday }){
             </div>
             <div className={style.TimePointText}>
                 <span className={style.TimePointHeader}>{date}</span>
-                <span className={style.TimePointDot}></span> 
+                <span className={style.TimePointDot}></span>
                 <span className={style.TimePointSubheader}>{weekday}</span>
             </div>
         </div>

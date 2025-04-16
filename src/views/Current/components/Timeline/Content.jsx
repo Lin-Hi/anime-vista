@@ -26,8 +26,8 @@ export default function Content({ animeListByDate, onRefsReady}){
         return(
             <div
                 className= {style ["daily-content"]} 
-                key={index} 
-                id={"date-" + animePerDay.date} 
+                key={index}
+                id={"date-" + animePerDay.date}
                 ref={(el) => (refs.current[index] = el)}>
     
                 {animePerDay.animes.map(animeRenderCB)}

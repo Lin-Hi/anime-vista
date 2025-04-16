@@ -1,25 +1,24 @@
-const year = new Date().getFullYear();
-const month = new Date().getMonth() + 1;
-export function getCurrentSeason() {
-    if (month >= 4 && month <= 6) {
-        return `${year} Spring`;
-    }
-    if (month >= 7 && month <= 9) {
-        return `${year} Summer`;
-    }
-    if (month >= 10 && month <= 12) {
-        return `${year} Autumn`;
-    }
-    if (month >= 1 && month <= 3) {
-        return `${year} Winter`;
-    }
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import axios from 'axios';
+
+function getCurrentSeason() {
+    const year = new Date().getFullYear();
+    const month = new Date().getMonth() + 1;
+    if (month >= 4 && month <= 6) return { year, season: 'Spring' };
+    if (month >= 7 && month <= 9) return { year, season: 'Summer' };
+    if (month >= 10 && month <= 12) return { year, season: 'Autumn' };
+    return { year, season: 'Winter' };
 }
 
-export async function getCurrentSeasonAnime() {
-    const currentSeasonAnimeQuery = `
+export const fetchAnimeTimeLine = createAsyncThunk(
+    'timeline/fetchAnimeTimeLine',
+    async () => {
+        const {year, season} = getCurrentSeason();
+
+        const query = `
         query {
             Page(page: 1, perPage: 50) {
-                media(season: ${getCurrentSeason().split(" ")[1].toUpperCase()}, seasonYear: ${year}, type: ANIME) {
+                media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME) {
                     title {
                         romaji
                     }
@@ -46,25 +45,19 @@ export async function getCurrentSeasonAnime() {
             }
         }
     `;
-
-    const response = await fetch('https://graphql.anilist.co', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-            query: currentSeasonAnimeQuery,
-        }),
-    });
-
-    if (!response.ok) {
-        throw new Error('Failed to fetch current season anime');
+        try{
+            const response = await axios.post('https://graphql.anilist.co', {query});
+            const seasonAnimeList = response.data.data.Page.media;
+            return {
+                seasonAnime: seasonAnimeList,
+                groupedAnime: groupAnimeByDate(seasonAnimeList)
+            };
+        }catch (error) {
+            console.error('Error fetching anime timeline:', error);
+            throw error;
+        }
     }
-
-    const data = await response.json();
-    return data.data.Page.media;
-}
+);
 
 export function groupAnimeByDate(animeList) {
     const today = new Date();
@@ -105,3 +98,31 @@ export function groupAnimeByDate(animeList) {
 
     return Object.values(animeByDate).sort((a, b) => a.date.localeCompare(b.date));
 }
+
+const timelineSlice = createSlice({
+    name:"timeline",
+    initialState:{
+        seasonAnime: [],
+        groupedAnime: [],
+        status: 'idle',
+        error: null
+    },
+    reducers: {},
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchAnimeTimeLine.pending, (state) => {
+                state.status = 'loading';
+            })
+            .addCase(fetchAnimeTimeLine.fulfilled, (state, action) => {
+                state.status = 'succeeded';
+                state.seasonAnime = action.payload.seasonAnime;
+                state.groupedAnime = action.payload.groupedAnime;
+            })
+            .addCase(fetchAnimeTimeLine.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.error.message;
+            });
+    }
+})
+
+export default timelineSlice.reducer;
