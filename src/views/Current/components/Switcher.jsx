@@ -1,19 +1,24 @@
 import { useState } from 'react';
-import './Switcher.module.css';
+import styles from './Switcher.module.css';
 
 export default function Switcher() {
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const options = ["Label 1", "Label 2"];
+    const options = ["List", "Timeline"];
 
     return (
-        <div className="switcher">
+        <div className={styles["switcher"]}>
             {options.map((option, index) => (
                 <button
                     key={index}
-                    className={`switcher-option-${selectedIndex === index ? "active" : "inactive"}`}
+                    className={styles[`switcher-option-${selectedIndex === index ? "active" : "inactive"}`]}
                     onClick={() => setSelectedIndex(index)}
                 >
-                    {selectedIndex === index && <span className="text-purple-700">✔</span>}
+                <span className={styles["switcher-icon"]}>
+                    <span
+                        style={{ visibility: selectedIndex === index ? 'visible' : 'hidden' }}
+                        dangerouslySetInnerHTML={{ __html: '&#10004;' }}
+                    />
+                </span>
                     {option}
                 </button>
             ))}

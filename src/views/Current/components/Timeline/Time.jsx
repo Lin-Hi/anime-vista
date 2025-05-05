@@ -9,7 +9,7 @@ export default function Timeline({ animeListByDate, timePointPositions }) {
                 <div
                     key={index}
                     className={style.TimePointWrapper}
-                    style={{ top: `${timePointPositions[index]-103}px` }}
+                    style={{ top: `${timePointPositions[index]-200}px` }}
                 >
                     <TimePoint
                         letter={day.weekday[0]}

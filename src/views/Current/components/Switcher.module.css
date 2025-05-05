@@ -1,18 +1,41 @@
 .switcher{
-    display: inline-flex;
+    display: flex;
     border-radius: 9999px;
     border: 1px solid #ccc;
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
+    min-height: 30px;
+    width: fit-content;
+    max-width: 300px;
+    height:fit-content;
+    vertical-align: middle;
 }
 .switcher-option-active{
+    padding: 10px 0px;
+    width:80px;
     background-color: #e9d5ff;
     color: #6b21a8;
     font-weight: 600;
+    border: none;
+    outline: none;
+    box-shadow: none;
 }
 .switcher-option-inactive{
+    padding: 10px 0px;
+    width:80px;
     background-color: #fff;
     color: #6b7280;
+    font-weight: 600;
     cursor: pointer;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+.switcher-icon {
+    width: 1em;
+    display: inline-block;
+    text-align: center;
+    font-size: 14px;
+    flex-shrink: 0;
 }

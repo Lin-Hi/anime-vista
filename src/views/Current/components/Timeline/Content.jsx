@@ -43,6 +43,7 @@ export default function Content({ animeListByDate, onRefsReady}){
                 title={anime.title}
                 episode={anime.episode}
                 time={anime.airingAt}
+                id={anime.id}
             />
         );
     }

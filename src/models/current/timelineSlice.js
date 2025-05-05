@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-function getCurrentSeason() {
+export function getCurrentSeason() {
     const year = new Date().getFullYear();
     const month = new Date().getMonth() + 1;
     if (month >= 4 && month <= 6) return { year, season: 'Spring' };
@@ -19,6 +19,7 @@ export const fetchAnimeTimeLine = createAsyncThunk(
         query {
             Page(page: 1, perPage: 50) {
                 media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME) {
+                    id
                     title {
                         romaji
                     }
@@ -86,6 +87,7 @@ export function groupAnimeByDate(animeList) {
                     title: anime.title.romaji,
                     coverImage: anime.coverImage.large,
                     episode: edge.node.episode,
+                    id: anime.id,
                     airingAt: airingDate.toLocaleTimeString('en-US', {
                         hour: '2-digit',
                         minute: '2-digit',
