@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AniList API Test - Search Page Needed Data</title>
+    <title>AniList API Test - Search Page</title>
     <style>
         .anime {
             margin-bottom: 20px;
@@ -14,23 +14,23 @@
     </style>
 </head>
 <body>
-    <h1>AniList API Test- Search Page Needed Data</h1>
-    <button id="fetchButton">Get Anime Data</button>
+    <h1>AniList API Test - Search Page</h1>
+    <button id="fetchButton">Search Anime</button>
     <div id="output"></div>
 
     <script>
         document.getElementById('fetchButton').addEventListener('click', () => {
             // GraphQL query
             const query = `
-                query {
+                query ($search: String, $genres: [String], $year: Int, $season: MediaSeason, $format: MediaFormat, $status: MediaStatus) {
                     Page(page: 1, perPage: 10) {
-                        media {
+                        media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, status: $status) {
                             id
                             title {
                                 romaji
                                 english
                             }
-                            type
+                            genres
                             season
                             seasonYear
                             status
@@ -50,6 +50,16 @@
                 }
             `;
 
+            // Variables with some conditions set and others as default (Any)
+            const variables = {
+                search: null, // Default: Any
+                genres: ["Action", "Drama"], // Specific genres
+                year: null, // Default: Any
+                season: "SPRING", // Specific season
+                format: "TV", // Specific format
+                status: "FINISHED" // Specific status
+            };
+
             // Use Fetch to call the API
             fetch('https://graphql.anilist.co', {
                 method: 'POST',
@@ -57,7 +67,7 @@
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
                 },
-                body: JSON.stringify({ query })
+                body: JSON.stringify({ query, variables })
             })
             .then(response => response.json())
             .then(data => {
@@ -81,10 +91,10 @@
                     title.textContent = anime.title.romaji || anime.title.english;
                     animeDiv.appendChild(title);
 
-                    // Create type
-                    const type = document.createElement('p');
-                    type.textContent = `Type: ${anime.type}`;
-                    animeDiv.appendChild(type);
+                    // Create genres
+                    const genres = document.createElement('p');
+                    genres.textContent = `Genres: ${anime.genres.join(', ')}`; // Join genres array into a string
+                    animeDiv.appendChild(genres);
 
                     // Create season
                     const season = document.createElement('p');
@@ -120,8 +130,6 @@
                     const startDate = document.createElement('p');
                     startDate.textContent = `Start Date: ${anime.startDate.year}-${anime.startDate.month}-${anime.startDate.day}`;
                     animeDiv.appendChild(startDate);
-
-                    
 
                     // Add anime information to output area
                     outputDiv.appendChild(animeDiv);
