@@ -10,14 +10,32 @@ export function getCurrentSeason() {
     return { year, season: 'Winter' };
 }
 
+export function findMaxDate(animeList) {
+    let maxDate = new Date(0);
+    for (const anime of animeList) {
+        for (const edge of anime.airingSchedule.edges) {
+            const airingDate = new Date(edge.node.airingAt * 1000);
+            if (airingDate > maxDate) {
+                maxDate = airingDate;
+            }
+        }
+    }
+    return maxDate;
+}
+
 export const fetchAnimeTimeLine = createAsyncThunk(
     'timeline/fetchAnimeTimeLine',
-    async () => {
+    async ({page=1,perPage=50}={}) => {
         const {year, season} = getCurrentSeason();
 
         const query = `
-        query {
-            Page(page: 1, perPage: 50) {
+        query($page: Int, $perPage: Int) {
+            Page(page: $page, perPage: $perPage) {
+                pageInfo {
+                    total
+                    currentPage
+                    lastPage
+                }
                 media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME) {
                     id
                     title {
@@ -46,12 +64,27 @@ export const fetchAnimeTimeLine = createAsyncThunk(
             }
         }
     `;
+        let allAnime = [];
+
         try{
-            const response = await axios.post('https://graphql.anilist.co', {query});
-            const seasonAnimeList = response.data.data.Page.media;
+            for (let page = 1; page <= 2; page++) {
+                const response = await axios.post('https://graphql.anilist.co', {
+                query,
+                variables: { page, perPage },
+                });
+
+                const media = response.data.data.Page.media;
+
+                if (media.length === 0) break;
+                allAnime = allAnime.concat(media);
+            }
+            const seasonAnimeList = allAnime
+            const maxDate = findMaxDate(seasonAnimeList);
             return {
                 seasonAnime: seasonAnimeList,
-                groupedAnime: groupAnimeByDate(seasonAnimeList)
+                groupedAnime: groupAnimeByDate(seasonAnimeList, maxDate),
+                currentPage: page,
+                totalPages: Math.ceil(seasonAnimeList.length / 15),
             };
         }catch (error) {
             console.error('Error fetching anime timeline:', error);
@@ -60,16 +93,14 @@ export const fetchAnimeTimeLine = createAsyncThunk(
     }
 );
 
-export function groupAnimeByDate(animeList) {
+export function groupAnimeByDate(animeList, maxDate) {
     const today = new Date();
-    const twoWeeksLater = new Date();
-    twoWeeksLater.setDate(today.getDate() + 14);
     const animeByDate = {};
 
     for (const anime of animeList) {
         for (const edge of anime.airingSchedule.edges) {
             const airingDate = new Date(edge.node.airingAt * 1000);
-            if (airingDate >= today && airingDate <= twoWeeksLater) {
+            if (airingDate >= today && airingDate <= maxDate) {
                 const dateKey = airingDate.toISOString().split('T')[0];
 
                 if (!animeByDate[dateKey]) {
@@ -107,9 +138,15 @@ const timelineSlice = createSlice({
         seasonAnime: [],
         groupedAnime: [],
         status: 'idle',
-        error: null
+        error: null,
+        currentPage: 1,
+        totalPages: 1,
     },
-    reducers: {},
+    reducers: {
+        setTimelinePage: (state, action) => {
+            state.currentPage = action.payload;
+        }
+    },
     extraReducers: (builder) => {
         builder
             .addCase(fetchAnimeTimeLine.pending, (state) => {
@@ -119,6 +156,8 @@ const timelineSlice = createSlice({
                 state.status = 'succeeded';
                 state.seasonAnime = action.payload.seasonAnime;
                 state.groupedAnime = action.payload.groupedAnime;
+                state.currentPage = action.payload.currentPage;
+                state.totalPages = action.payload.totalPages;
             })
             .addCase(fetchAnimeTimeLine.rejected, (state, action) => {
                 state.status = 'failed';
@@ -127,4 +166,5 @@ const timelineSlice = createSlice({
     }
 })
 
+export const { setTimelinePage } = timelineSlice.actions;
 export default timelineSlice.reducer;
