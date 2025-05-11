@@ -5,7 +5,7 @@ import styles from "./CurrentView.module.css";
 import Pagination from "../../components/Pagination";
 import CurrentListView from "./CurrentListView";
 
-export default function CurrentView({animeListByDate, timePointPositions, onRefsReady,
+export default function CurrentView({seasonAnime, animeListByDate, timePointPositions, onRefsReady,
     currentPage, totalPages, status, onPageChange, viewOption, setViewOption}) {
 
 
@@ -25,7 +25,9 @@ export default function CurrentView({animeListByDate, timePointPositions, onRefs
                         onRefsReady={onRefsReady}
                     />
                 ) : (
-                    <CurrentListView />
+                    <CurrentListView
+                        seasonAnime={seasonAnime}
+                    />
                 )}
             </div>
             {status === 'succeeded' && (

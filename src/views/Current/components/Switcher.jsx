@@ -13,7 +13,6 @@ export default function Switcher({ viewOption, setViewOption }) {
                         className={styles[`switcher-option-${isActive ? "active" : "inactive"}`]}
                         onClick={() => {
                             setViewOption(option);
-                            console.log(`Switched to ${option} view`);
                         }}
                     >
                         <span className={styles["switcher-icon"]}>

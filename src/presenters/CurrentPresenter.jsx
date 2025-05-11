@@ -18,6 +18,7 @@ export default function CurrentPresenter() {
         totalPages: timelineTotalPages
     } = useSelector((state) => state.timeline);
     const {
+        seasonAnime,
         status: listStatus,
         currentPage: listCurrentPage,
         totalPages: listTotalPages
@@ -41,6 +42,13 @@ export default function CurrentPresenter() {
         setAnimeListByDate(groupedAnime.slice(start, start + animePerPage));
     }, [groupedAnime, currentPage]);
 
+    useEffect(() => {
+        if (viewOption === 'List') {
+            dispatch(fetchAnime({page: currentPage}));
+            console.log('Fetching anime list for page:', currentPage);
+        }
+    }, [viewOption, dispatch, fetchAnime, currentPage]);
+
     function handleRefsReady(heights) {
         setTimePointPositions(heights);
     }
@@ -48,6 +56,7 @@ export default function CurrentPresenter() {
     function onPageChange(newPage) {
         dispatch(setCurrentPage(newPage));
     }
+
     if (currentViewStatus === 'loading') {
         return (
             <div className="loading-indicator">
@@ -64,6 +73,7 @@ export default function CurrentPresenter() {
     }
     return (
         <CurrentView
+            seasonAnime={seasonAnime}
             animeListByDate={animeListByDate}
             timePointPositions={timePointPositions}
             onRefsReady={handleRefsReady}

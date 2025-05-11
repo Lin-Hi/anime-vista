@@ -11,9 +11,9 @@ function getCurrentSeason() {
 }
 
 export const fetchAnimeList = createAsyncThunk(
-    'timeline/fetchAnimeList',
-    async ({page=1,perPage=15}={}) => {
-        const {year, season} = getCurrentSeason();
+    'list/fetchAnimeList',
+    async ({ page = 1, perPage = 20 } = {}) => {
+        const { year, season } = getCurrentSeason();
 
         const query = `
         query($page: Int, $perPage: Int) {
@@ -23,7 +23,7 @@ export const fetchAnimeList = createAsyncThunk(
                     currentPage
                     lastPage
                 }
-                media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME, sort: [TRENDING_DESC, SCORE_DESC] ) {
+                media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME, sort: [TRENDING_DESC, SCORE_DESC]) {
                     id
                     title {
                         romaji
@@ -31,47 +31,40 @@ export const fetchAnimeList = createAsyncThunk(
                     coverImage {
                         large
                     }
-                    airingSchedule {
-                        edges {
-                            node {
-                                id
-                                airingAt
-                                episode
-                                mediaId
-                                media {
-                                    title {
-                                        romaji
-                                    }
-                                    episodes
-                                }
-                            }
-                        }
+                    averageScore
+                    description(asHtml: false)
+                    episodes
+                    nextAiringEpisode {
+                        episode
                     }
+                    genres
                 }
             }
         }
-    `;
-        try{
+        `;
+        try {
+            console.log('variables:', query,{ page, perPage });
             const response = await axios.post('https://graphql.anilist.co', {
                 query,
-                variables: { page, perPage}
+                variables: { page, perPage },
             });
             const seasonAnimeList = response.data.data.Page.media;
+            console.log('totalAnimeList:', response.data.data.Page.pageInfo.lastPage);
             return {
                 seasonAnime: seasonAnimeList,
                 currentPage: response.data.data.Page.pageInfo.currentPage,
                 totalPages: response.data.data.Page.pageInfo.lastPage,
             };
-        }catch (error) {
-            console.error('Error fetching anime timeline:', error);
+        } catch (error) {
+            console.error('Error fetching anime list:', error);
             throw error;
         }
     }
 );
 
-const timelineSlice = createSlice({
-    name:"timeline",
-    initialState:{
+const listSlice = createSlice({
+    name: "list",
+    initialState: {
         seasonAnime: [],
         status: 'idle',
         error: null,
@@ -92,7 +85,7 @@ const timelineSlice = createSlice({
                 state.status = 'succeeded';
                 state.seasonAnime = action.payload.seasonAnime;
                 state.currentPage = action.payload.currentPage;
-                state.totalPages = action.payload.totalPages;
+                state.totalPages = Math.min(action.payload.totalPages, 6);
             })
             .addCase(fetchAnimeList.rejected, (state, action) => {
                 state.status = 'failed';
@@ -101,5 +94,5 @@ const timelineSlice = createSlice({
     }
 })
 
-export const { setListPage } = timelineSlice.actions;
-export default timelineSlice.reducer;
+export const { setListPage } = listSlice.actions;
+export default listSlice.reducer;
