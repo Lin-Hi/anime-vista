@@ -1,54 +1,137 @@
-import { observable, runInAction } from 'mobx';
-const provider = new GoogleAuthProvider();
-import { auth } from '../../firebase/auth.js';
+import { createSlice, createAsyncThunk, isAnyOf } from '@reduxjs/toolkit';
+import { auth, } from '../../firebase/auth.js';
 import {
-    GoogleAuthProvider,
-    signInWithPopup,
-    signInWithEmailAndPassword
-} from 'firebase/auth'
+        signInWithPopup,
+        signInWithEmailAndPassword,
+        sendPasswordResetEmail,
+        signOut,
+        GoogleAuthProvider,
+        createUserWithEmailAndPassword,
+        updateProfile
+    } from 'firebase/auth';
+const provider = new GoogleAuthProvider();
 
-export const loginState = observable({
-    error: null,
-    isLogged: false,
-})
 
+export const register = createAsyncThunk(
+    'auth/register',
+    async ({ username, email, password }, thunkAPI) => {
+        try {
+            const unNamedUser = await createUserWithEmailAndPassword(auth, email, password);
+            const user = unNamedUser.user;
+            await updateProfile(user, { displayName: username });
+            return true;
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.message);
+        }
+    }
+);
+export const signInWithGoogle = createAsyncThunk(
+    'auth/signInWithGoogle',
+    async (_, thunkAPI) => {
+        try {
+            const userCredential = await signInWithPopup(auth, provider);
+            return {uid: userCredential.user.uid, displayName: userCredential.user.displayName};
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.message);
+        }
+    }
+);
+export const signInWithEmail = createAsyncThunk(
+    'auth/signInWithEmail',
+    async ({ email, password }, thunkAPI) => {
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            return {uid: userCredential.user.uid, displayName: userCredential.user.displayName};
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.message);
+        }
+    }
+);
+export const forgetPassword = createAsyncThunk(
+    'auth/forgetPassword',
+    async (email, thunkAPI) => {
+        try {
+            await sendPasswordResetEmail(auth, email);
+            return true;
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.message);
+        }
+    }
+);
+export const signOutUser = createAsyncThunk(
+    'auth/signOutUser',
+    async (_, thunkAPI) => {
+        try {
+            await signOut(auth);
+            return false;
+        } catch (error) {
+            return thunkAPI.rejectWithValue(error.message);
+        }
+    }
+);
+const loginSlice = createSlice({
+    name: 'auth',
+    initialState: {
+        error: null,
+        isLogged: false,
+        isRegistered: false,
+        isLoading: false,
+        currentUid: null,
+        currentUserName: null,
+    },
+    reducers: {},
+    extraReducers: (builder) => {
+        builder
+        .addCase(signOutUser.fulfilled, (state) => {
+            state.isLogged = false;
+            state.error = null;
+        })
+        .addCase(register.fulfilled, (state) => {
+            state.isRegistered = true;
+            state.error = null;
+        })
+        .addCase(forgetPassword.fulfilled, (state) => {
+            state.error = null;
+        })
+        .addMatcher(
+            (action) => action.type.endsWith('/pending'),
+            (state) => {
+                state.isLoading = true;
+            }
+        )
+        .addMatcher(
+            (action) =>
+                action.type.endsWith('/fulfilled') ||
+                action.type.endsWith('/rejected'),
+            (state) => {
+                state.isLoading = false;
+            }
+        )
+        .addMatcher(
+            isAnyOf(
+                signInWithGoogle.fulfilled,
+                signInWithEmail.fulfilled,
+            ),
+            (state, action) => {
+                state.currentUid = action.payload.uid || null;
+                state.currentUserName = action.payload.displayName || null;
+                state.isLogged = true;
+                state.error = null;
+            }
+        )
+        .addMatcher(
+            isAnyOf(
+                signInWithGoogle.rejected,
+                signInWithEmail.rejected,
+                register.rejected,
+                signOutUser.rejected,
+                forgetPassword.rejected
+            ),
+            (state, action) => {
+                state.error = action.payload;
+            }
+        )
+    }
+});
 
-export async function signInWithGoogle(){
-    try{
-        signInWithPopup(auth, provider);
-        runInAction(() => {
-            loginState.isLogged = true;
-            loginState.error = null;
-        });
-    }catch(error){
-        runInAction(() => {
-            loginState.error = error.message;
-        });
-    }
-}
-export async function signInWithEmail(email, password){
-    signInWithEmailAndPassword(auth, email, password).then(() => {
-        runInAction(() => {
-            loginState.isLogged = true;
-            loginState.error = null;
-        });
-    }
-    ).catch((error) => {
-        runInAction(() => {
-            loginState.error = error.message;
-        });
-    });
-}
-export async function signOut(){
-    signOut(auth).then(() => {
-        runInAction(() => {
-            loginState.isLogged = false;
-            loginState.error = null;
-        });
-    }
-    ).catch((error) => {
-        runInAction(() => {
-            loginState.error = error.message;
-        });
-    });
-}
+export default loginSlice.reducer;
