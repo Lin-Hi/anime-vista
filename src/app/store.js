@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
 import popularityListReducer from '../models/home/popularityListSlice';
-import loginReducer from '../models/authentication/loginSlice';
+import rankingReducer from '../models/rank/rankingSlice';
 
 const store = configureStore({
     reducer: {
         popularityList: popularityListReducer,
-        login: loginReducer,
+        ranking: rankingReducer,
     }
 });
 
