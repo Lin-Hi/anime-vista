@@ -1,12 +1,21 @@
-export default function RankPresenter() {
-    return (
-        <div style={{
-            border: '1px solid black',
-            padding: '10px',
-            backgroundColor: '#f0f0f0',
-            width: '200px'
-        }}>
-            This is RankPresenter
-        </div>
-    );
-}
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchRankingList, setPage } from '../models/rank/rankingSlice';
+import RankView from '../views/Rank/RankView';
+
+const RankPresenter = () => {
+    const dispatch = useDispatch();
+    const { sortType, currentPage } = useSelector((state) => state.ranking);
+
+    useEffect(() => {
+        dispatch(fetchRankingList({ sortType, page: currentPage }));
+    }, [sortType, currentPage, dispatch]);
+
+    const handlePageChange = (page) => {
+        dispatch(setPage(page));
+    };
+
+    return <RankView onPageChange={handlePageChange} />;
+};
+
+export default RankPresenter;
