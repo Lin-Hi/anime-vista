@@ -47,8 +47,8 @@ HTML 内容，减少白屏等待，更适合在生产环境中部署。
 |                    components                     | 主要组件介绍，文件路径、用途说明，复用组件说明                       |
 |                       state                       | Redux 状态结构、每个 slice 的职责与数据结构说明                |
 |          [api](docs/api/README.zh-CN.md)          | 与后端 API 的通信方式（包括 fetch 封装、常见接口结构）             |
-|                     firebase                      | Firebase 配置说明：auth、firestore使用方式              |
-|                      routing                      | 页面路由结构说明（React Router使用方式、各页面路径）              |
+|     [firebase](docs/firebase/README.zh-CN.md)     | Firebase 配置说明：auth、firestore使用方式              |
+|      [routing](docs/routing/README.zh-CN.md)      | 页面路由结构说明（React Router使用方式、各页面路径）              |
 |    [dev-guide](docs/dev-guide/README.zh-CN.md)    | 如何启动项目、调试、提交规范、分支策略等开发者说明                     |
 | [contribution](docs/contribution/README.zh-CN.md) | 各开发者的分工和进度                                    |
 

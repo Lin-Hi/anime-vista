@@ -164,7 +164,7 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     </details>
 
     - 注：获取结果后需自行排序
-    - demo: [testTimeline.html](example/testTimeline.html)
+    - demo: [testCurrentSeason.html](example/testCurrentSeason.html)
 
 - Home ：获取热门番剧
     <details open>
@@ -256,7 +256,6 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     ```
     </details>
 
-
     <details>
     <summary>筛选条件取值范围</summary>
 
@@ -304,6 +303,7 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
         - HIATUS（暂停中）
 
     </details>
+    
     - demo: [testSearch.html](example/testSearch.html)
 
 - Rank ：按 Trending、Rating、Popularity 排序获取排行榜

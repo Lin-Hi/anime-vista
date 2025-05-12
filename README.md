@@ -28,7 +28,6 @@ With Anime Vista, users can:
 - Rate and review anime, post social updates, and engage in community interactions
 - And more...
 
-
 This project serves both as a viewing companion for anime enthusiasts and as a comprehensive practice project for
 frontend development, showcasing modern web architecture and development workflows.
 
@@ -55,8 +54,8 @@ For more detailed designs and usage instructions, please refer to the documents 
 |                 components                  | Introduction to main components, file paths, usage, and reusable components                        |
 |                    state                    | Redux state structure, responsibilities and data structures of each slice                          |
 |          [api](docs/api/README.md)          | Communication with backend API (fetch wrapper, common API patterns)                                |
-|                  firebase                   | Firebase configuration: usage of auth and firestore                                                |
-|                   routing                   | Page routing structure (React Router usage and paths of each page)                                 |
+|     [firebase](docs/firebase/README.md)     | Firebase configuration: usage of auth and firestore                                                |
+|      [routing](docs/routing/README.md)      | Page routing structure (React Router usage and paths of each page)                                 |
 |    [dev-guide](docs/dev-guide/README.md)    | How to start the project, debugging, commit conventions, branching strategy, etc.                  |
 | [contribution](docs/contribution/README.md) | Responsibilities and development progress of team member                                           |
 
