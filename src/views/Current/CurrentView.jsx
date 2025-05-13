@@ -4,9 +4,25 @@ import CurrentTimelineView from "./CurrentTimelineView";
 import styles from "./CurrentView.module.css";
 import Pagination from "../../components/Pagination";
 import CurrentListView from "./CurrentListView";
+import LoadingIndicator from "../../components/LoadingIndicator";
 
 export default function CurrentView({seasonAnime, animeListByDate, timePointPositions, onRefsReady,
-    currentPage, totalPages, status, onPageChange, viewOption, setViewOption}) {
+    currentPage, totalPages, status, onPageChange, viewOption, setViewOption, currentViewStatus}) {
+
+    if (currentViewStatus === 'loading') {
+        return (
+            <div className={styles["loading-indicator"]}>
+                <LoadingIndicator />
+            </div>
+        );
+    }
+    if (currentViewStatus === 'failed') {
+        return (
+            <div className="error-message">
+                <p>Failed to load data. Please try again later.</p>
+            </div>
+        );
+    }
 
 
     return (

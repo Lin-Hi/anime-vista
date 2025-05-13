@@ -25,7 +25,11 @@ export default function ListCard({
         // TODO: Add logic to handle favorite/unfavorite action
     };
 
-    const cleanDescription = description.replace(/<br\s*\/?>/gi, '\n').replace(/<\/?[^>]+(>|$)/g, '');
+    const cleanDescription = description
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/?[^>]+(>|$)/g, '')
+        .replace(/\n{2,}/g, '\n')
+        .trim();
     const starCount = Math.round(rating / 20);
     return (
         <div className={styles.card} onClick={handleClick}>
@@ -36,7 +40,7 @@ export default function ListCard({
 
             <div className={styles.infoSection}>
                 <div className={styles.headerRow}>
-                    <h2 className={styles.title}>{title}</h2>
+                    <h2 className={styles.title} title={title}>{title}</h2>
                 </div>
                 <div className={styles.ratingRow}>
                     <span>

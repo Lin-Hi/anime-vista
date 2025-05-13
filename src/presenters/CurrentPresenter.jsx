@@ -3,7 +3,6 @@ import CurrentView from "../views/Current/CurrentView.jsx";
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchAnimeTimeLine, setTimelinePage } from "../models/current/timelineSlice.js";
 import { fetchAnimeList, setListPage } from "../models/current/listSlice.js";
-import LoadingIndicator from "../components/LoadingIndicator.jsx";
 
 export default function CurrentPresenter() {
     const [animeListByDate, setAnimeListByDate] = useState([]);
@@ -45,7 +44,6 @@ export default function CurrentPresenter() {
     useEffect(() => {
         if (viewOption === 'List') {
             dispatch(fetchAnime({page: currentPage}));
-            console.log('Fetching anime list for page:', currentPage);
         }
     }, [viewOption, dispatch, fetchAnime, currentPage]);
 
@@ -57,20 +55,6 @@ export default function CurrentPresenter() {
         dispatch(setCurrentPage(newPage));
     }
 
-    if (currentViewStatus === 'loading') {
-        return (
-            <div className="loading-indicator">
-                <LoadingIndicator />
-            </div>
-        );
-    }
-    if (currentViewStatus === 'failed') {
-        return (
-            <div className="error-message">
-                <p>Failed to load data. Please try again later.</p>
-            </div>
-        );
-    }
     return (
         <CurrentView
             seasonAnime={seasonAnime}
@@ -83,5 +67,6 @@ export default function CurrentPresenter() {
             onPageChange={onPageChange}
             viewOption={viewOption}
             setViewOption={setViewOption}
+            currentViewStatus={currentViewStatus}
         />)
 }

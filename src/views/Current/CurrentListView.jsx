@@ -1,6 +1,13 @@
 import ListCard from "./components/ListCard";
 import styles from "./CurrentView.module.css";
 export default function CurrentListView({seasonAnime}) {
+    const updatedText = (anime) => {
+        if (anime.nextAiringEpisode) {
+            return `Update to ${anime.nextAiringEpisode.episode} episode`;
+        } else {
+            return `${anime.episodes} episodes in total`;
+        }
+    }
         function animeRenderCB(anime, index){
             return(
                 <ListCard
@@ -10,7 +17,7 @@ export default function CurrentListView({seasonAnime}) {
                     rating={anime.averageScore || 5}
                     description={anime.description || ""}
                     tags={anime.genres || []}
-                    updatedText={anime.updatedText || `Update to ${anime.nextAiringEpisode?.episode || 'unknown'} episode`}
+                    updatedText={updatedText(anime)}
                     id={anime.id}
                 />
             );

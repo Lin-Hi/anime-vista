@@ -36,7 +36,7 @@ export const fetchAnimeTimeLine = createAsyncThunk(
                     currentPage
                     lastPage
                 }
-                media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME) {
+                media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME, genre_not_in: ["hentai"]) {
                     id
                     title {
                         romaji
@@ -101,14 +101,16 @@ export function groupAnimeByDate(animeList, maxDate) {
         for (const edge of anime.airingSchedule.edges) {
             const airingDate = new Date(edge.node.airingAt * 1000);
             if (airingDate >= today && airingDate <= maxDate) {
-                const dateKey = airingDate.toISOString().split('T')[0];
+                const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                const dateKey = airingDate.toLocaleDateString('en-CA', { timeZone });
 
                 if (!animeByDate[dateKey]) {
                     animeByDate[dateKey] = {
                         date: dateKey,
                         weekday: airingDate.toLocaleDateString('en-US', {
                             weekday: 'short',
-                            timeZone: 'UTC'
+                            // display local time zone
+                            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
                         }),
                         animes: []
                     };
@@ -122,12 +124,17 @@ export function groupAnimeByDate(animeList, maxDate) {
                     airingAt: airingDate.toLocaleTimeString('en-US', {
                         hour: '2-digit',
                         minute: '2-digit',
-                        timeZone: 'UTC'
-                    })
+                        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+                    }),
+                    airingAtValue: airingDate.getTime(),
                 });
             }
         }
     }
+
+        Object.values(animeByDate).forEach(day => {
+        day.animes.sort((a, b) => a.airingAtValue - b.airingAtValue);
+    });
 
     return Object.values(animeByDate).sort((a, b) => a.date.localeCompare(b.date));
 }

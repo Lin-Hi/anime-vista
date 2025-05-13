@@ -8,7 +8,7 @@ export const fetchPopularityList = createAsyncThunk(
         const query = `
       query {
         Page(page: 1, perPage: 10) {
-          media(type: ANIME, sort: POPULARITY_DESC) {
+          media(type: ANIME, sort: POPULARITY_DESC, genre_not_in: ["hentai"]) {
             id
             title {
               romaji

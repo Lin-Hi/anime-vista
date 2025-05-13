@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 const RANKING_QUERY = `
   query ($page: Int, $perPage: Int, $sort: [MediaSort]) {
     Page(page: $page, perPage: $perPage) {
-      media(sort: $sort, type: ANIME) {
+      media(sort: $sort, type: ANIME, genre_not_in: ["hentai"]) {
         id
         title {
           romaji

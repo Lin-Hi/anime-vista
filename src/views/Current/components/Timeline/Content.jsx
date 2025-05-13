@@ -49,7 +49,7 @@ export default function Content({ animeListByDate, onRefsReady}){
     }
 
     return (
-        <div className= {style ["content"]}>
+        <div className= {style["content"]}>
             { animeListByDate.map(dailyContentRenderCB) }
         </div>
     );
