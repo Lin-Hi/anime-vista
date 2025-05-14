@@ -4,6 +4,8 @@ import timelineSlice from '../models/current/timelineSlice';
 import listSlice from '../models/current/listSlice';
 import rankingReducer from '../models/rank/rankingSlice';
 import loginReducer from '../models/authentication/loginSlice';
+import filterReducer from '../models/search/filterSlice';
+import resultReducer from '../models/search/resultSlice';
 
 const store = configureStore({
     reducer: {
@@ -12,6 +14,8 @@ const store = configureStore({
         list: listSlice,
         ranking: rankingReducer,
         login: loginReducer,
+        searchFilters: filterReducer,
+        searchResults: resultReducer
     }
 });
 
