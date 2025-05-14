@@ -35,6 +35,7 @@ export const fetchAnimeTimeLine = createAsyncThunk(
                     total
                     currentPage
                     lastPage
+                    hasNextPage
                 }
                 media(season: ${season.toUpperCase()}, seasonYear: ${year}, type: ANIME, genre_not_in: ["hentai"]) {
                     id
@@ -74,8 +75,9 @@ export const fetchAnimeTimeLine = createAsyncThunk(
                 });
 
                 const media = response.data.data.Page.media;
+                const hasNextPage = response.data.data.Page.pageInfo.hasNextPage;
 
-                if (media.length === 0) break;
+                if (!hasNextPage) break;
                 allAnime = allAnime.concat(media);
             }
             const seasonAnimeList = allAnime

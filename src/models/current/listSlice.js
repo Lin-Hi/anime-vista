@@ -1,72 +1,119 @@
+// src/models/list/listSlice.js
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+
+const API_URL = 'https://graphql.anilist.co';
 
 function getCurrentSeason() {
     const year = new Date().getFullYear();
     const month = new Date().getMonth() + 1;
-    if (month >= 4 && month <= 6) return { year, season: 'Spring' };
-    if (month >= 7 && month <= 9) return { year, season: 'Summer' };
-    if (month >= 10 && month <= 12) return { year, season: 'Autumn' };
-    return { year, season: 'Winter' };
+    if (month >= 4 && month <= 6) return { year, season: 'SPRING' };
+    if (month >= 7 && month <= 9) return { year, season: 'SUMMER' };
+    if (month >= 10 && month <= 12) return { year, season: 'FALL' };
+    return { year, season: 'WINTER' };
 }
 
+const FETCH_QUERY = `
+  query($page: Int, $perPage: Int, $season: MediaSeason, $year: Int) {
+    Page(page: $page, perPage: $perPage) {
+      pageInfo {
+        currentPage
+        lastPage
+      }
+      media(
+        season: $season,
+        seasonYear: $year,
+        type: ANIME,
+        sort: [TRENDING_DESC, POPULARITY_DESC],
+        genre_not_in: ["hentai"]
+      ) {
+        id
+        title {
+          romaji
+        }
+        coverImage {
+          large
+        }
+        averageScore
+        description(asHtml: false)
+        episodes
+        nextAiringEpisode {
+          episode
+        }
+        genres
+      }
+    }
+  }
+`;
+
+const COUNT_QUERY = `
+  query ($page: Int, $perPage: Int, $season: MediaSeason, $year: Int) {
+    Page(page: $page, perPage: $perPage) {
+      pageInfo {
+        hasNextPage
+      }
+      media(
+        season: $season,
+        seasonYear: $year,
+        type: ANIME,
+        sort: [TRENDING_DESC, POPULARITY_DESC],
+        genre_not_in: ["hentai"]
+      ) {
+        id
+      }
+    }
+  }
+`;
+
+// 获取当前季节动漫分页内容
 export const fetchAnimeList = createAsyncThunk(
     'list/fetchAnimeList',
     async ({ page = 1, perPage = 20 } = {}) => {
         const { year, season } = getCurrentSeason();
+        const response = await axios.post(API_URL, {
+            query: FETCH_QUERY,
+            variables: { page, perPage, year, season }
+        });
 
-        const query = `
-        query($page: Int, $perPage: Int) {
-            Page(page: $page, perPage: $perPage) {
-                pageInfo {
-                    total
-                    currentPage
-                    lastPage
-                }
-                media(
-                        season: ${season.toUpperCase()},
-                        seasonYear: ${year},
-                        type: ANIME,
-                        sort: [TRENDING_DESC, POPULARITY_DESC]
-                        genre_not_in: ["hentai"]) {
-                    id
-                    title {
-                        romaji
-                    }
-                    coverImage {
-                        large
-                    }
-                    averageScore
-                    description(asHtml: false)
-                    episodes
-                    nextAiringEpisode {
-                        episode
-                    }
-                    genres
-                }
-            }
-        }
-        `;
-        try {
-            const response = await axios.post('https://graphql.anilist.co', {
-                query,
-                variables: { page, perPage },
-            });
-            const seasonAnimeList = response.data.data.Page.media;
-            return {
-                seasonAnime: seasonAnimeList,
-                currentPage: response.data.data.Page.pageInfo.currentPage,
-                totalPages: response.data.data.Page.pageInfo.lastPage,
-            };
-        } catch (error) {
-            console.error('Error fetching anime list:', error);
-            throw error;
-        }
+        const pageInfo = response.data.data.Page.pageInfo;
+        const animeList = response.data.data.Page.media;
+
+        return {
+            seasonAnime: animeList,
+            currentPage: pageInfo.currentPage,
+        };
     }
 );
 
+// 获取当前季节动漫总数量（分页拉取 ID）
+export const fetchSeasonTotalCount = createAsyncThunk(
+    'list/fetchSeasonTotalCount',
+    async () => {
+        const { year, season } = getCurrentSeason();
+        const perPage = 50;
+        let page = 1;
+        let hasNextPage = true;
+        let total = 0;
+
+        while (hasNextPage) {
+            const response = await axios.post(API_URL, {
+                query: COUNT_QUERY,
+                variables: { page, perPage, year, season },
+            });
+
+            const pageData = response.data.data.Page;
+            total += pageData.media.length;
+            hasNextPage = pageData.pageInfo.hasNextPage;
+            page++;
+        }
+
+        return total;
+    }
+);
+
+// Slice
 const listSlice = createSlice({
-    name: "list",
+    name: 'list',
     initialState: {
         seasonAnime: [],
         status: 'idle',
@@ -75,9 +122,9 @@ const listSlice = createSlice({
         totalPages: 1,
     },
     reducers: {
-        setListPage: (state, action) => {
+        setListPage(state, action) {
             state.currentPage = action.payload;
-        }
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -88,14 +135,17 @@ const listSlice = createSlice({
                 state.status = 'succeeded';
                 state.seasonAnime = action.payload.seasonAnime;
                 state.currentPage = action.payload.currentPage;
-                state.totalPages = Math.min(action.payload.totalPages, 5);
             })
             .addCase(fetchAnimeList.rejected, (state, action) => {
                 state.status = 'failed';
                 state.error = action.error.message;
+            })
+            .addCase(fetchSeasonTotalCount.fulfilled, (state, action) => {
+                const totalCount = action.payload;
+                state.totalPages = Math.min(Math.ceil(totalCount / 20), 10); // 每页20项，最多10页
             });
-    }
-})
+    },
+});
 
 export const { setListPage } = listSlice.actions;
 export default listSlice.reducer;

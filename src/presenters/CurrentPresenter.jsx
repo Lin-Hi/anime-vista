@@ -1,14 +1,21 @@
 import React, { useEffect, useState } from "react";
 import CurrentView from "../views/Current/CurrentView.jsx";
 import { useSelector, useDispatch } from 'react-redux';
-import { fetchAnimeTimeLine, setTimelinePage } from "../models/current/timelineSlice.js";
-import { fetchAnimeList, setListPage } from "../models/current/listSlice.js";
+import {
+    fetchAnimeTimeLine,
+    setTimelinePage
+} from "../models/current/timelineSlice.js";
+import {
+    fetchAnimeList,
+    fetchSeasonTotalCount,
+    setListPage
+} from "../models/current/listSlice.js";
 
 export default function CurrentPresenter() {
+    const dispatch = useDispatch();
     const [animeListByDate, setAnimeListByDate] = useState([]);
     const [timePointPositions, setTimePointPositions] = useState([]);
     const [viewOption, setViewOption] = useState('List');
-    const dispatch = useDispatch();
 
     const {
         groupedAnime,
@@ -16,6 +23,7 @@ export default function CurrentPresenter() {
         currentPage: timelineCurrentPage,
         totalPages: timelineTotalPages
     } = useSelector((state) => state.timeline);
+
     const {
         seasonAnime,
         status: listStatus,
@@ -23,36 +31,43 @@ export default function CurrentPresenter() {
         totalPages: listTotalPages
     } = useSelector((state) => state.list);
 
-    const currentPage = viewOption === 'Timeline' ? timelineCurrentPage : listCurrentPage;
-    const totalPages = viewOption === 'Timeline' ? timelineTotalPages : listTotalPages;
-    const setCurrentPage = viewOption === 'Timeline' ? setTimelinePage : setListPage;
-    const fetchAnime = viewOption === 'Timeline' ? fetchAnimeTimeLine : fetchAnimeList;
-    const currentViewStatus = viewOption === 'Timeline' ? timelineStatus : listStatus;
+    const isTimeline = viewOption === 'Timeline';
+    const currentStatus = isTimeline ? timelineStatus : listStatus;
+    const currentPage = isTimeline ? timelineCurrentPage : listCurrentPage;
+    const totalPages = isTimeline ? timelineTotalPages : listTotalPages;
+    const setPage = isTimeline ? setTimelinePage : setListPage;
 
     useEffect(() => {
-        if (currentViewStatus === 'idle') {
-            dispatch(fetchAnime());
+        dispatch(setPage(1));
+
+        if (isTimeline) {
+            dispatch(fetchAnimeTimeLine());
+        } else {
+            dispatch(fetchSeasonTotalCount());
+            dispatch(fetchAnimeList({ page: 1 }));
         }
-    }, [currentViewStatus, dispatch, fetchAnime]);
+    }, [viewOption, dispatch]);
 
     useEffect(() => {
-        const animePerPage = 10;
-        const start = (currentPage - 1) * animePerPage;
-        setAnimeListByDate(groupedAnime.slice(start, start + animePerPage));
-    }, [groupedAnime, currentPage]);
-
-    useEffect(() => {
-        if (viewOption === 'List') {
-            dispatch(fetchAnime({page: currentPage}));
+        if (!isTimeline) {
+            dispatch(fetchAnimeList({ page: currentPage }));
         }
-    }, [viewOption, dispatch, fetchAnime, currentPage]);
+    }, [currentPage, isTimeline, dispatch]);
+
+    useEffect(() => {
+        if (isTimeline && groupedAnime.length > 0) {
+            const animePerPage = 10;
+            const start = (currentPage - 1) * animePerPage;
+            setAnimeListByDate(groupedAnime.slice(start, start + animePerPage));
+        }
+    }, [groupedAnime, currentPage, isTimeline]);
+
+    function onPageChange(newPage) {
+        dispatch(setPage(newPage));
+    }
 
     function handleRefsReady(heights) {
         setTimePointPositions(heights);
-    }
-
-    function onPageChange(newPage) {
-        dispatch(setCurrentPage(newPage));
     }
 
     return (
@@ -63,10 +78,11 @@ export default function CurrentPresenter() {
             onRefsReady={handleRefsReady}
             currentPage={currentPage}
             totalPages={totalPages}
-            status={currentViewStatus}
+            status={currentStatus}
             onPageChange={onPageChange}
             viewOption={viewOption}
             setViewOption={setViewOption}
-            currentViewStatus={currentViewStatus}
-        />)
+            currentViewStatus={currentStatus}
+        />
+    );
 }
