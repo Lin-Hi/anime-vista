@@ -167,7 +167,9 @@
 .rankingGrid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: max(12px, 3vw);
-    padding: 32px 48px;
+    /*gap: max(12px, 1vw);*/
+    row-gap: max(15px, 2vh);
+    column-gap: 1vw;
+    padding: 20px 48px;
     justify-content: space-between;
 }

@@ -43,6 +43,7 @@ body, html {
     background: #ffffff;
     border-radius: 32px 32px 0 0;
     outline: 1px var(--Border-Default-Default, #D9D9D9) solid;
+    margin: 1px;
 }
 
 .loadingContainer {

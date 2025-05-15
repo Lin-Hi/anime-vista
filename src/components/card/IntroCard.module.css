@@ -43,6 +43,11 @@
 
 .headerRow {
     display: flex;
+    cursor: pointer;
+}
+
+.headerRow:hover {
+    color: deepskyblue;
 }
 
 .title {

@@ -7,10 +7,10 @@ export default function BriefCard({ image, title, episode, time, id }) {
         navigate(`/details/${id}`);
     }
     return(
-        <div className={styles["brief-card"]} onClick={handleClick}>
-            <img src={image} alt={title} className={styles["anime-image"]} />
+        <div className={styles["brief-card"]}>
+            <img src={image} alt={title} className={styles["anime-image"]} onClick={handleClick}/>
             <div className= {styles["anime-info"]}>
-                <h3 className= {styles["anime-title"]}>{title}</h3>
+                <h3 className= {styles["anime-title"]} onClick={handleClick}>{title}</h3>
                 <p className= {styles["anime-episode"]}>Ep {episode} aired at {time}</p>
             </div>
         </div>

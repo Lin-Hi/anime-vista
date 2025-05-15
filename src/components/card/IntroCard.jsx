@@ -32,15 +32,15 @@ export default function IntroCard({
         .trim();
     const starCount = Math.round(rating / 20);
     return (
-        <div className={styles.card} onClick={handleClick}>
+        <div className={styles.card}>
             <div className={styles.coverContainer}>
-                <img src={image} alt="cover" className={styles.coverImage} />
+                <img src={image} alt="cover" className={styles.coverImage} onClick={handleClick}/>
                 <div className={styles.updateLabel}>{updatedText}</div>
             </div>
 
             <div className={styles.infoSection}>
                 <div className={styles.headerRow}>
-                    <h2 className={styles.title} title={title}>{title}</h2>
+                    <h2 className={styles.title} title={title} onClick={handleClick}>{title}</h2>
                 </div>
                 <div className={styles.ratingRow}>
                     <span>
