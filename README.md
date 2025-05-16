@@ -5,7 +5,7 @@
 ## 🎬 Project Overview
 
 Anime Vista is a single-page application (SPA) built with React, designed to provide users with a clear and immersive
-guide to the current season’s anime lineup. Focused on high availability and an exceptional user experience, the app
+guide to the current season's anime lineup. Focused on high availability and an exceptional user experience, the app
 integrates core features such as anime recommendations, a timeline view, advanced filtering and search, rankings,
 favorites, and detailed show information. It also supports user login and personalized interaction.
 

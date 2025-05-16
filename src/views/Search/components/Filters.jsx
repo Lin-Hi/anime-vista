@@ -12,7 +12,7 @@ const FILTER_OPTIONS = {
   },
   format: {
     label: 'Format',
-    options: ['TV', 'TV_SHORT', 'MOVIE', 'SPECIAL', 'OVA', 'ONA', 'MUSIC', 'MANGA', 'NOVEL', 'ONE_SHOT']
+    options: ['TV', 'TV_SHORT', 'MOVIE', 'SPECIAL', 'OVA', 'ONA', 'MUSIC']
   },
   status: {
     label: 'Status',

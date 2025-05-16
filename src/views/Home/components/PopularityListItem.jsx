@@ -1,23 +1,28 @@
 // src/views/Home/components/PopularityListItem.jsx
 import React from 'react';
 import styles from '../HomeView.module.css';
+import {useNavigate} from "react-router";
 
 const PopularityListItem = ({ anime }) => {
     const stars = Array.from({ length: anime.rating }, (_, i) => (
         <div key={i} className={styles.star} />
     ));
-
+    const navigate = useNavigate();
+    function handleClick() {
+        navigate(`/details/${anime.id}`);
+    }
     return (
         <div className={styles.popularityItem}>
             <img
                 src={anime.image}
                 alt={anime.title}
                 className={styles.thumbnail}
+                onClick={handleClick}
             />
 
             <div className={styles.itemContent}>
                 <div className={styles.itemTitleRow}>
-                    <h3 className={styles.itemTitle}>{anime.title}</h3>
+                    <h3 className={styles.itemTitle} onClick={handleClick}>{anime.title}</h3>
                     <div className={styles.stars}>{stars}</div>
                 </div>
                 <span className={styles.category}>{anime.category}</span>

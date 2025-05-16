@@ -1,44 +1,46 @@
-// src/models/home/popularityListSlice.js
+// models/home/popularityListSlice.js
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import axios from 'axios';
 
 export const fetchPopularityList = createAsyncThunk(
     'popularity/fetchList',
-    async () => {
+    async ({ page = 1 } = {}) => {
         const query = `
-      query {
-        Page(page: 1, perPage: 10) {
-          media(type: ANIME, sort: POPULARITY_DESC, genre_not_in: ["hentai"]) {
-            id
-            title {
-              romaji
+        query ($page: Int, $perPage: Int) {
+            Page(page: $page, perPage: $perPage) {
+                media(type: ANIME, sort: TRENDING_DESC, genre_not_in: ["hentai"]) {
+                    id
+                    title { romaji }
+                    coverImage { large }
+                    startDate { year month day }
+                    description
+                    genres
+                    averageScore
+                }
+                pageInfo {
+                    total
+                    lastPage
+                }
             }
-            coverImage {
-              large
-            }
-            startDate {
-              year
-              month
-              day
-            }
-            description
-            genres
-            averageScore
-          }
-        }
-      }
-    `;
+        }`;
 
-        const response = await axios.post('https://graphql.anilist.co', {
-            query
+        const apiURL = 'https://graphql.anilist.co';
+
+        const response = await axios.post(apiURL, {
+            query,
+            variables: { page, perPage: 10 }
         }, {
             headers: {
                 'Content-Type': 'application/json',
-                'Accept': 'application/json'
+                Accept: 'application/json'
             }
         });
 
-        return response.data.data.Page.media;
+        return {
+            media: response.data.data.Page.media,
+            page,
+            totalPages: response.data.data.Page.pageInfo.lastPage
+        };
     }
 );
 
@@ -47,9 +49,15 @@ const popularityListSlice = createSlice({
     initialState: {
         list: [],
         status: 'idle',
-        error: null
+        error: null,
+        currentPage: 1,
+        totalPages: 1
     },
-    reducers: {},
+    reducers: {
+        setPopularityPage(state, action) {
+            state.currentPage = action.payload;
+        }
+    },
     extraReducers: (builder) => {
         builder
             .addCase(fetchPopularityList.pending, (state) => {
@@ -57,7 +65,9 @@ const popularityListSlice = createSlice({
             })
             .addCase(fetchPopularityList.fulfilled, (state, action) => {
                 state.status = 'succeeded';
-                state.list = action.payload;
+                state.list = action.payload.media;
+                state.currentPage = action.payload.page;
+                state.totalPages = action.payload.totalPages;
             })
             .addCase(fetchPopularityList.rejected, (state, action) => {
                 state.status = 'failed';
@@ -66,4 +76,5 @@ const popularityListSlice = createSlice({
     }
 });
 
+export const { setPopularityPage } = popularityListSlice.actions;
 export default popularityListSlice.reducer;

@@ -6,7 +6,7 @@ This project involves four team members (Xianqing Zeng, Yuhang Lin, Ruotong Yang
 Model-View-Presenter (MVP) architecture, integrates Firebase for backend support, and implements frontend development
 based on Figma prototypes.
 
-This document outlines each member’s specific responsibilities, the principles behind task distribution, and a detailed
+This document outlines each member's specific responsibilities, the principles behind task distribution, and a detailed
 task list to ensure clear progress tracking and accountability.
 
 ## 🎯 Task Distribution Principles

@@ -14,8 +14,8 @@ export const fetchSearchResults = createAsyncThunk(
             currentPage
             lastPage
             total
-          }
-          media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, status: $status, sort: [TRENDING_DESC, POPULARITY_DESC], genre_not_in: ["hentai"]) {
+          }         
+          media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, type: ANIME, status: $status, sort: [TRENDING_DESC, POPULARITY_DESC], genre_not_in: ["hentai"]) {
             id
             title {
               romaji
@@ -100,7 +100,7 @@ export const fetchSearchResults = createAsyncThunk(
 
 const initialState = {
   results: [],
-  loading: true,
+  loading: false,
   error: null,
   currentPage: 1,
   totalPages: 1,

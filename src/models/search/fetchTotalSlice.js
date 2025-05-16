@@ -14,7 +14,8 @@ export const fetchTotalCount = createAsyncThunk(
             lastPage
             total
           }
-          media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, status: $status, sort: [TRENDING_DESC, POPULARITY_DESC], genre_not_in: ["hentai"]) {
+          media(search: $search, genre_in: $genres, seasonYear: $year, season: $season, format: $format, type: ANIME, status: $status, sort: [TRENDING_DESC, POPULARITY_DESC], genre_not_in: ["hentai"]) {
+
             id
           }
         }

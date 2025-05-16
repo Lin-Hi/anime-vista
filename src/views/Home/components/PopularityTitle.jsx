@@ -5,7 +5,7 @@ import styles from '../HomeView.module.css';
 const PopularityTitle = () => {
     return (
         <div className={styles.popularityTitle}>
-            <h2>Popular</h2>
+            <h2>Trending Now🔥</h2>
         </div>
     );
 };

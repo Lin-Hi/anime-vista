@@ -20,7 +20,6 @@ const filterSlice = createSlice({
   reducers: {
     updateFilter: (state, { payload }) => {
       state[payload.name] = payload.value;
-      // 更新筛选条件时重置到第一页
       state.page = 1;
     },
     clearFilters: () => initialState,

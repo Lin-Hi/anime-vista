@@ -8,8 +8,16 @@ import Inventory2RoundedIcon from '@mui/icons-material/Inventory2Rounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import SignalCellularAltRoundedIcon from '@mui/icons-material/SignalCellularAltRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
+import {clearFilters} from "../../models/search/filterSlice.js";
+import { useDispatch } from 'react-redux';
 
 const SideBar = () => {
+
+    const dispatch = useDispatch();
+    const handleSearch = () => {
+        dispatch(clearFilters());
+    };
+
     return (
         <nav className="sidebar">
             <NavLink to="/" className="nav-item">
@@ -20,7 +28,7 @@ const SideBar = () => {
                 <Inventory2RoundedIcon className="nav-icon" />
                 <span>Current</span>
             </NavLink>
-            <NavLink to="/search" className="nav-item">
+            <NavLink to="/search" className="nav-item" onClick={handleSearch}>
                 <SearchRoundedIcon className="nav-icon" />
                 <span>Search</span>
             </NavLink>
