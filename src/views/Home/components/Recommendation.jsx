@@ -3,7 +3,7 @@ import React from 'react';
 import styles from '../HomeView.module.css';
 import FavoriteIcon from '@mui/icons-material/FavoriteBorder';
 import InfoIcon from '@mui/icons-material/InfoOutlined';
-
+import wallpaper from '../../../assets/wallpaper.jpeg'
 const Recommendation = () => {
     const introText = [
         "Here is AnimeVista — your ultimate anime hub",
@@ -18,7 +18,7 @@ const Recommendation = () => {
             <div className={styles.recommendationBanner}>
                 <img
                     className={styles.recommendationImage}
-                    src="https://wallpaper.forfun.com/fetch/d0/d0b7d6194ff47aea2a7eaddec1d3d33e.jpeg"
+                    src={wallpaper}
                     alt="Recommendation"
                 />
                 <div className={styles.recommendationOverlay}>

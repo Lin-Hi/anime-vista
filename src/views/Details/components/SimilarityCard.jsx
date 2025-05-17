@@ -19,7 +19,7 @@ const SimilarityCard = ({data}) => {
                 <img src={image} alt={title} className={styles.image} />
                 <div className={styles.titleRow}>
                     <div className={styles.title}>{title}</div>
-                    <FavoriteBtn isFavorite={isFavorite} id={id}></FavoriteBtn>
+                    <FavoriteBtn isFavorite={isFavorite} id={id}/>
                 </div>
             </NavLink>
 

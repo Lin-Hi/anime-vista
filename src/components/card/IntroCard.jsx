@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import styles from './IntroCard.module.css';
 import { useNavigate } from "react-router";
 import {StarIcon, HeartIcon} from "./IntroCardComponents.jsx";
+import FavoriteBtn from "../FavoriteBtn.jsx";
+import {useUserFavorites} from "../../firebase/db.js";
 
 export default function IntroCard({
     image,
@@ -14,16 +16,11 @@ export default function IntroCard({
 }) {
     const [isFavorited, setIsFavorited] = useState(false);
     const navigate = useNavigate();
+    const favorites = useUserFavorites();
 
     function handleClick() {
         navigate(`/details/${id}`);
     }
-
-    function handleFavoriteClick (event){
-        event.stopPropagation();
-        setIsFavorited(prev => !prev);
-        // TODO: Add logic to handle favorite/unfavorite action
-    };
 
     const cleanDescription = description
         .replace(/<br\s*\/?>/gi, '\n')
@@ -48,13 +45,7 @@ export default function IntroCard({
                             <StarIcon key={i} filled={i < starCount} />
                         ))}
                     </span>
-                    <button
-                        className={`${styles.favorite} ${isFavorited ? styles.favorited : ''}`}
-                        onClick={handleFavoriteClick}
-                        title={isFavorited ? "Unfavorite" : "Favorite"}
-                    >
-                        <HeartIcon filled={isFavorited} size={24} />
-                    </button>
+                    <FavoriteBtn isFavorite={favorites.includes(id)} id={id}/>
                 </div>
 
                 <p className={styles.description} style={{ whiteSpace: 'pre-wrap' }}>

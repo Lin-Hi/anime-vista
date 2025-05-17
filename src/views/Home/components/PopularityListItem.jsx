@@ -2,12 +2,15 @@
 import React from 'react';
 import styles from '../HomeView.module.css';
 import {useNavigate} from "react-router";
+import FavoriteBtn from "../../../components/FavoriteBtn.jsx";
+import {useUserFavorites} from "../../../firebase/db.js";
 
 const PopularityListItem = ({ anime }) => {
     const stars = Array.from({ length: anime.rating }, (_, i) => (
         <div key={i} className={styles.star} />
     ));
     const navigate = useNavigate();
+    const favorites = useUserFavorites();
     function handleClick() {
         navigate(`/details/${anime.id}`);
     }
@@ -23,7 +26,10 @@ const PopularityListItem = ({ anime }) => {
             <div className={styles.itemContent}>
                 <div className={styles.itemTitleRow}>
                     <h3 className={styles.itemTitle} onClick={handleClick}>{anime.title}</h3>
-                    <div className={styles.stars}>{stars}</div>
+                    <div className={styles.sideBtn}>
+                        <div className={styles.stars}>{stars}</div>
+                        <FavoriteBtn isFavorite={favorites.includes(anime.id)} id={anime.id}/>
+                    </div>
                 </div>
                 <span className={styles.category}>{anime.category}</span>
                 <p
