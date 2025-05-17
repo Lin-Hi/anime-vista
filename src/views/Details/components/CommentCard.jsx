@@ -19,7 +19,7 @@ const CommentCard = ({ commentId, username, avatar, text, likes, hasLiked, times
 
     return (
         <div className={`${styles.commentRow} ${isLeft ? styles.right : styles.left}`}>
-            {!isLeft && <img src={avatar} alt={username} className={styles.avatar} />}
+            {!isLeft && <img src={avatar?avatar:defaultAvatar} alt={username} className={styles.avatar} />}
 
             <div className={styles.commentBox}>
                 <div className={styles.username}>{username}</div>
