@@ -1,9 +1,26 @@
-export const firebaseConfig = {
-    apiKey: "AIzaSyAtJPzMeyJBg1Fmi6Eoo7kGuWSp3ta6qRM",
-    authDomain: "test-95fd5.firebaseapp.com",
-    projectId: "test-95fd5",
-    storageBucket: "test-95fd5.firebasestorage.app",
-    messagingSenderId: "169816152925",
-    appId: "1:169816152925:web:2fa6f85d1b9706c61c26b4",
-    measurementId: "G-6T4QDRX8GV"
+import { initializeApp, getApp } from "firebase/app";
+import {getAuth} from "firebase/auth";
+import {getFirestore} from "firebase/firestore";
+
+const firebaseConfig = {
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+    appId: import.meta.env.VITE_FIREBASE_APP_ID,
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+    measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
+    messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+    storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
 };
+
+function createFirebaseApp(config) {
+    try {
+        return getApp()
+    } catch {
+        return initializeApp(config)
+    }
+}
+
+const app = createFirebaseApp(firebaseConfig)
+
+export const auth = getAuth(app);
+export const db = getFirestore(app, 'anime-vista-db');

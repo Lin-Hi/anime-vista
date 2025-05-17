@@ -20,7 +20,7 @@ export function RegisterView(){
             alert('Passwords do not match with confirm password');
             return;
         }
-        dispatch(register({ email, password }));
+        dispatch(register({ username, email, password }));
     }
     function handleUsernameChange(e){
         setUsername(e.target.value);

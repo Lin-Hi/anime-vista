@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk, isAnyOf } from '@reduxjs/toolkit';
-import { auth, } from '../../firebase/auth.js';
+import { auth } from '../../firebase/config.js';
 import {
         signInWithPopup,
         signInWithEmailAndPassword,
@@ -9,7 +9,10 @@ import {
         createUserWithEmailAndPassword,
         updateProfile
     } from 'firebase/auth';
+import {addUser} from "../../firebase/db.js";
+
 const provider = new GoogleAuthProvider();
+
 
 
 export const register = createAsyncThunk(
@@ -18,7 +21,8 @@ export const register = createAsyncThunk(
         try {
             const unNamedUser = await createUserWithEmailAndPassword(auth, email, password);
             const user = unNamedUser.user;
-            await updateProfile(user, { displayName: username });
+            await updateProfile(user, { displayName: username, photoURL: null });
+            await addUser(user.uid, user.displayName, user.photoURL)
             return true;
         } catch (error) {
             return thunkAPI.rejectWithValue(error.message);
@@ -30,7 +34,11 @@ export const signInWithGoogle = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             const userCredential = await signInWithPopup(auth, provider);
-            return {uid: userCredential.user.uid, displayName: userCredential.user.displayName};
+            const user = userCredential.user;
+            console.log(user)
+            await updateProfile(user, { displayName: user.displayName, photoURL: user.photoURL });
+            await addUser(user.uid, user.displayName, user.photoURL)
+            return {uid: user.uid, displayName: user.displayName};
         } catch (error) {
             return thunkAPI.rejectWithValue(error.message);
         }
