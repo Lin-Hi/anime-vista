@@ -48,17 +48,6 @@ const DetailsView = ({anime}) => {
         })
     }, [anime, favorites.length]);
 
-    const testIntroduction = {
-        title: 'Test Title',
-        altTitle: 'Test Alt Title',
-        coverImage: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx185736-Ci6AiGwjKKtp.jpg',
-        isFavorite: true,
-        startDate: '2023-10-12',
-        nextEpisode: 2,
-        description: 'This is a test description for the anime.',
-        tags: ['Action', 'Adventure', 'Fantasy'],
-    }
-
     function animeParams(anime) {
         function getTimeDifferenceString(targetTimestamp) {
             const now = new Date();
@@ -131,26 +120,6 @@ const DetailsView = ({anime}) => {
         }
     }
 
-    const testStatistics = {
-        rating: {
-            score: 66,
-            prizes: [
-                '#53 Highest Rated 2025',
-                '#27 Highest Rated Spring 2025',
-            ]
-        },
-        popularity: {
-            score: 9752,
-            prizes: [
-                '#47 Most Popular 2025',
-                '#14 Most Popular Spring 2025',
-            ]
-        },
-        favorites: {
-            score: 1234
-        }
-    }
-
     function animeCharacters(anime) {
         function characterEdgeCB(edge) {
             let nativeName = edge.node.name.native;
@@ -176,51 +145,6 @@ const DetailsView = ({anime}) => {
         return anime.characters.edges?.map(characterEdgeCB) || []
     }
 
-    const testCharacters = [
-        {
-            nativeName: 'Test name native 1',
-            fullName: 'Test name full',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Main',
-            cv: 'Test CV 1',
-        }, {
-            nativeName: 'test name native 2',
-            fullName: 'test name full 2',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Supporting',
-            cv: 'test CV 2',
-        }, {
-            nativeName: 'test name native 3',
-            fullName: 'test name full 3',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Background',
-            cv: 'test CV 3',
-        }, {
-            nativeName: 'test name native 4',
-            fullName: 'test name full 4',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Main',
-            cv: 'test CV 4',
-        }, {
-            nativeName: 'test name native 5',
-            fullName: 'test name full 5',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Supporting',
-            cv: 'test CV 5',
-        }, {
-            nativeName: 'test name native 6',
-            fullName: 'test name full 6',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Background',
-            cv: 'test CV 6',
-        }, {
-            nativeName: 'test name native 7',
-            fullName: 'test name full 7',
-            image: 'https://s4.anilist.co/file/anilistcdn/character/large/b126087-Etax9gdag1rl.png',
-            role: 'Main',
-            cv: 'test CV 7',
-        }
-    ]
 
     function animeStaffs(anime) {
         function staffEdgeCB(edge) {
@@ -233,42 +157,6 @@ const DetailsView = ({anime}) => {
 
         return anime.staff.edges?.map(staffEdgeCB) || []
     }
-
-    const testStaffs = [
-        {
-            role: 'Director',
-            name: 'Test Director 1',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Writer',
-            name: 'Test Writer 1',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Character Designer',
-            name: 'Test Character Designer 1',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Music',
-            name: 'Test Music 1',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Director',
-            name: 'Test Director 2',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Writer',
-            name: 'Test Writer 2',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Character Designer',
-            name: 'Test Character Designer 2',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }, {
-            role: 'Music',
-            name: 'Test Music 2',
-            image: 'https://s4.anilist.co/file/anilistcdn/staff/large/n119341-rDiaRaVrQVyJ.png'
-        }
-    ]
 
     const [similarities, setSimilarities] = useState(null);
     useEffect(() => {
@@ -298,45 +186,6 @@ const DetailsView = ({anime}) => {
 
         return () => unsubscribe();
     }, [anime]);
-
-
-    const testComments = {
-        userInfo: {
-            isLogin: true,
-        },
-        comments: [
-            {
-                id: 1,
-                username: 'test user name 1',
-                text: 'test comment text',
-                avatar: 'https://i.pinimg.com/736x/13/8c/93/138c93cd2cf946e4a58c04d77c347fb6.jpg',
-                likes: 10,
-                hasLiked: true,
-            }, {
-                id: 2,
-                username: 'test user name 2',
-                text: `this is a ${'very '.repeat(100)}long comment text`,
-                avatar: 'https://i.pinimg.com/736x/13/8c/93/138c93cd2cf946e4a58c04d77c347fb6.jpg',
-                likes: 10,
-                hasLiked: false,
-            }, {
-                id: 3,
-                username: 'test user name 3',
-                text: `this is a ${'very '.repeat(100)}long comment text`,
-                avatar: 'https://i.pinimg.com/736x/13/8c/93/138c93cd2cf946e4a58c04d77c347fb6.jpg',
-                likes: 10,
-                hasLiked: false,
-            },
-        ].concat(Array.from({length: 97}, (_, index) => ({
-            id: index + 4,
-            username: `test user name ${index + 4}`,
-            text: 'test comment text',
-            avatar: 'https://i.pinimg.com/736x/13/8c/93/138c93cd2cf946e4a58c04d77c347fb6.jpg',
-            likes: 10,
-            hasLiked: false,
-        })))
-    }
-
 
     return (
         <div className={styles.container}>

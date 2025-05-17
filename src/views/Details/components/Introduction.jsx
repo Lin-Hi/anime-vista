@@ -56,7 +56,7 @@ const Introduction = ({introduction}) => {
                     <p className={styles.altTitle}>{altTitle}</p>
                 </div>
                 <div className={styles.heartBtn}>
-                    <FavoriteBtn isFavorite={isFavorite} id={id} className={styles.favoriteBtn}></FavoriteBtn>
+                    <FavoriteBtn isFavorite={isFavorite} id={id} className={styles.favoriteBtn}/>
                     <span className={styles.favoriteText}>Add to my favorite</span>
                 </div>
             </div>
