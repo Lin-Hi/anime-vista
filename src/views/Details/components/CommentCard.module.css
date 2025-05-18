@@ -21,6 +21,7 @@
     object-fit: cover;
     margin: 0 12px;
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .commentBox {
@@ -34,10 +35,15 @@
 }
 
 .username {
-    color: #007aff;
+    color: gray;
     font-weight: 500;
     font-size: 14px;
     margin-bottom: 4px;
+}
+
+.username:hover {
+    color: deepskyblue;
+    cursor: pointer;
 }
 
 .text {

@@ -7,6 +7,7 @@ import loginReducer from '../models/authentication/loginSlice';
 import detailsReducer from '../models/details/detailsSlice';
 import filterReducer from '../models/search/filterSlice';
 import resultReducer from '../models/search/resultSlice';
+import meReducer from '../models/me/meSlice';
 
 const store = configureStore({
     reducer: {
@@ -17,7 +18,8 @@ const store = configureStore({
         login: loginReducer,
         details: detailsReducer,
         searchFilters: filterReducer,
-        searchResults: resultReducer
+        searchResults: resultReducer,
+        me: meReducer
     }
 });
 

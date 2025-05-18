@@ -39,6 +39,6 @@
 }
 
 .active {
-    background-color: var(--Schemes-Secondary-Container, #E8DEF8);
+    background-color: rgba(232, 222, 248, 0.55);
     color: var(--Schemes-On-Secondary-Container, #4A4459);
 }

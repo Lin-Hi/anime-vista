@@ -70,8 +70,8 @@
 /* AboutView */
 .aboutView {
     width: 100%;
-    height: 100%;
-    padding: 40px 60px;
+    height: 90%;
+    padding: 20px 40px 0 40px;
     margin: 0 auto;
     font-family: sans-serif;
     box-sizing: border-box;
@@ -80,7 +80,7 @@
 }
 
 .topRow {
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
 .title {
@@ -97,7 +97,7 @@
 .developersIntro {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px;
+    gap: 30px;
     justify-content: start;
     align-items: center;
     height: 80%;

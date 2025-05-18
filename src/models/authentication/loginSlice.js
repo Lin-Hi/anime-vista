@@ -35,10 +35,13 @@ export const signInWithGoogle = createAsyncThunk(
         try {
             const userCredential = await signInWithPopup(auth, provider);
             const user = userCredential.user;
-            console.log(user)
             await updateProfile(user, { displayName: user.displayName, photoURL: user.photoURL });
             await addUser(user.uid, user.displayName, user.photoURL)
-            return {uid: user.uid, displayName: user.displayName};
+            return {
+                uid: user.uid,
+                displayName: user.displayName,
+                photoURL: user.photoURL
+            };
         } catch (error) {
             return thunkAPI.rejectWithValue(error.message);
         }
@@ -71,8 +74,10 @@ export const signOutUser = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             await signOut(auth);
+            console.log('User signed out');
             return false;
         } catch (error) {
+            console.error('Error signing out:', error);
             return thunkAPI.rejectWithValue(error.message);
         }
     }
@@ -81,21 +86,15 @@ const loginSlice = createSlice({
     name: 'auth',
     initialState: {
         error: null,
-        isLogged: false,
-        isRegistered: false,
-        isLoading: false,
-        currentUid: null,
-        currentUserName: null,
+        isLoading: true,
     },
     reducers: {},
     extraReducers: (builder) => {
         builder
         .addCase(signOutUser.fulfilled, (state) => {
-            state.isLogged = false;
             state.error = null;
         })
         .addCase(register.fulfilled, (state) => {
-            state.isRegistered = true;
             state.error = null;
         })
         .addCase(forgetPassword.fulfilled, (state) => {
@@ -123,6 +122,7 @@ const loginSlice = createSlice({
             (state, action) => {
                 state.currentUid = action.payload.uid || null;
                 state.currentUserName = action.payload.displayName || null;
+                state.currentUserPhoto = action.payload.photoURL || null;
                 state.isLogged = true;
                 state.error = null;
             }

@@ -10,7 +10,7 @@ const Rankings = () => {
     const perPage = 15;
 
     if (status === 'loading') return <LoadingIndicator />;
-    if (status === 'failed') return <p>Error: {error}</p>;
+    if (status === 'failed') return <LoadingIndicator isLoading={false} hasError={true}/>;
 
     const getHeaderColor = (rank) => {
         switch (rank) {

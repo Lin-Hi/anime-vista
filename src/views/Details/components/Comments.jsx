@@ -87,10 +87,11 @@ const Comments = ({ animeId, comments }) => {
                         hasLiked={comment.hasLiked}
                         timestamp={comment.timestamp}
                         index={index}
+                        userId={comment.userId}
                     />
                 ))}
 
-                {/* 👇 观察目标元素 */}
+                {/* 观察目标元素 */}
                 <div ref={bottomRef} className={styles.bottomMarker} />
             </div>
         </div>

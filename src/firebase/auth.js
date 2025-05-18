@@ -9,7 +9,6 @@ export function observeAuthState(model) {
         setReady(false);
 
         if (user) {
-            console.log('User is signed in:', user);
             setReady(true);
         }
     }));

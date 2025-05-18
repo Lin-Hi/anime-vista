@@ -20,13 +20,13 @@ export default function CurrentView({seasonAnime, animeListByDate, timePointPosi
             </div>
             {currentViewStatus === 'loading' && (<LoadingIndicator/>)}
             {currentViewStatus === 'failed' && (
-                <div className="error-message">
-                    <p>Failed to load data. Please try again later.</p>
+                <div className={styles["error-message"]}>
+                    <LoadingIndicator isLoading={false} hasError={true}/>
                 </div>
             )}
             {status === 'succeeded' && (
                 <div>
-                    <div className={styles["current-view-content"]}>
+                    <div>
                         {viewOption === "Timeline" ? (
                             <CurrentTimelineView
                                 animeListByDate={animeListByDate}

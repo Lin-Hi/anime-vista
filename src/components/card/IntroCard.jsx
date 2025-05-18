@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import styles from './IntroCard.module.css';
 import { useNavigate } from "react-router";
 import {StarIcon, HeartIcon} from "./IntroCardComponents.jsx";
@@ -14,7 +14,6 @@ export default function IntroCard({
     updatedText = 'Update to xx episode',
     id,
 }) {
-    const [isFavorited, setIsFavorited] = useState(false);
     const navigate = useNavigate();
     const favorites = useUserFavorites();
 

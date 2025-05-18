@@ -11,7 +11,7 @@ import {
     query,
     where,
     orderBy,
-    onSnapshot
+    onSnapshot, getDocs
 } from "firebase/firestore"
 import {db} from "./config.js"
 import {getCurrentUser} from "./auth.js";
@@ -30,6 +30,7 @@ function formatDate(date) {
 async function addUser(userId, username, avatar) {
     const newUser = {
         userId: userId,
+        hashedUserId: hashUidToNumber(userId),
         username: username,
         avatar: avatar,
         favorites: [],
@@ -46,6 +47,33 @@ async function getUserById(userId) {
         return userSnap.data();
     } else {
         console.log("No such document!");
+        return null;
+    }
+}
+
+function hashUidToNumber(str) {
+    let hash = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash *= 16777619;
+    }
+    return Math.abs(hash >>> 0); // 转成正整数
+}
+
+async function getUserByNumber(num) {
+    const usersRef = collection(db, 'users');
+    const q = query(usersRef, where('hashedUserId', '==', num));
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+        if (querySnapshot.size > 1) {
+            console.log("More than one user found with the same number!");
+            return null;
+        }
+        const doc = querySnapshot.docs[0];
+        return doc.data();
+    } else {
+        console.log("No such user!");
         return null;
     }
 }
@@ -114,6 +142,7 @@ function listenToComments(animeId, setComments) {
                 likes: data.likedUsers.length,
                 hasLiked: user ? data.likedUsers.includes(user.userId) : false,
                 timestamp: formatDate(data.timestamp.toDate()),
+                userId: data.userId,
             });
         }
 
@@ -136,7 +165,7 @@ async function unlikeComment(userId, commentId) {
 }
 
 
- function useUserFavorites() {
+function useUserFavorites() {
     const [favorites, setFavorites] = useState([]);
 
     useEffect(() => {
@@ -155,9 +184,13 @@ async function unlikeComment(userId, commentId) {
     return favorites;
 }
 
+
 // export all
 export {
     addUser,
+    getUserById,
+    getUserByNumber,
+    hashUidToNumber,
     addFavorite,
     removeFavorite,
     getFavoritesByUserId,
@@ -165,5 +198,5 @@ export {
     likeComment,
     unlikeComment,
     useUserFavorites,
-    listenToComments,
+    listenToComments
 }

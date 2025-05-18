@@ -100,7 +100,7 @@ export const fetchSearchResults = createAsyncThunk(
 
 const initialState = {
   results: [],
-  loading: false,
+  loading: true,
   error: null,
   currentPage: 1,
   totalPages: 1,

@@ -103,20 +103,6 @@
     color: #65558F;
 }
 
-.error {
-    text-align: center;
-    padding: 20px;
-    color: #e53935;
-    font-size: 18px;
-}
-
-.noResults {
-    text-align: center;
-    padding: 40px 0;
-    color: #79747E;
-}
-
-.noResults p {
-    margin-top: 16px;
-    font-size: 18px;
+.statusMessage {
+    height: 65vh;
 }

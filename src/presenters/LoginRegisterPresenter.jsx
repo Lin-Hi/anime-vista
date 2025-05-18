@@ -1,46 +1,43 @@
 import React, { useEffect, useState } from 'react';
 import { LoginView } from '../views/LoginRegister/LoginView.jsx';
 import { RegisterView } from '../views/LoginRegister/RegisterView.jsx';
-import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import "../styles/LoginRegister.css";
+import {hashUidToNumber} from "../firebase/db.js";
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '../firebase/config';
+
 
 export default function LoginRegisterPresenter() {
-    const [isLogin, setIsLogin] = useState(true);
     const navigate = useNavigate();
-    const isLogged = useSelector((state) => state.login.isLogged);
-    const isRegistered = useSelector((state) => state.login.isRegistered);
-    
-    useEffect(() => {
-        if (isLogged) {
-            navigate('/me');
-        }
-    }, [isLogged, navigate]);
+    const [showLogin, setShowLogin] = useState(true);
 
     useEffect(() => {
-        if (isRegistered) {
-            alert('Registration successful! You can now login.');
-            setIsLogin(true);
-        }
-    },[isRegistered]);
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                navigate(`/`);
+            }
+        });
+        return () => unsubscribe();
+    }, [navigate]);
 
-    return(
+    return (
         <div className='loginRegister-box'>
             <div className='tableBar'>
                 <button
-                    onClick={()=> setIsLogin(true)}
-                    className={isLogin ? 'buttonActive' : 'buttonInactive'}
+                    className={showLogin ? 'buttonActive' : 'buttonInactive'}
+                    onClick={() => setShowLogin(true)}
                 >
                     Login
                 </button>
                 <button
-                    onClick={()=> setIsLogin(false)}
-                    className={!isLogin ? 'buttonActive' : 'buttonInactive'}
+                    className={!showLogin ? 'buttonActive' : 'buttonInactive'}
+                    onClick={() => setShowLogin(false)}
                 >
                     Register
                 </button>
             </div>
-            {isLogin ? <LoginView/> : <RegisterView/>}
+            {showLogin ? <LoginView /> : <RegisterView />}
         </div>
     );
 }

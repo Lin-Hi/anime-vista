@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { fetchPopularityList, setPopularityPage } from '../../../models/home/popularityListSlice';
+import React, {useEffect} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {fetchPopularityList, setPopularityPage} from '../../../models/home/popularityListSlice';
 import PopularityListItem from './PopularityListItem';
 import styles from '../HomeView.module.css';
 import LoadingIndicator from "../../../components/LoadingIndicator.jsx";
@@ -8,18 +8,18 @@ import Pagination from "../../../components/Pagination";
 
 const PopularityList = () => {
     const dispatch = useDispatch();
-    const { list, status, error, currentPage, totalPages } = useSelector((state) => state.popularityList);
+    const {list, status, error, currentPage, totalPages} = useSelector((state) => state.popularityList);
 
     useEffect(() => {
-        dispatch(fetchPopularityList({ page: currentPage }));
+        dispatch(fetchPopularityList({page: currentPage}));
     }, [currentPage, dispatch]);
 
     const handlePageChange = (page) => {
         dispatch(setPopularityPage(page));
     };
 
-    if (status === 'loading') return <LoadingIndicator />;
-    if (status === 'failed') return <p>Error: {error}</p>;
+    if (status === 'loading') return <LoadingIndicator/>;
+    if (status === 'failed') return <LoadingIndicator isLoading={false} hasError={true}/>;
 
     return (
         <div>

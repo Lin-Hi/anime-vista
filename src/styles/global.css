@@ -3,12 +3,12 @@
     --Schemes-Surface-Container-High: #ECE6F0;
     --Schemes-On-Surface-Variant: #49454F;
     --Schemes-On-Surface: #1D1B20;
-    --Schemes-Surface-Container-Low: #F7F2FA;
-    --Schemes-Secondary-Container: #E8DEF8;
+    --Schemes-Surface-Container-Low: rgba(247, 242, 250);
+    --Schemes-Secondary-Container: rgba(232, 222, 248);
     --Schemes-Inverse-On-Surface: #F5EFF7;
     --Schemes-Outline-Variant: #CAC4D0;
     --Colors-Orange: #FF9500;
-    --Schemes-Primary: #65558F;
+    --Schemes-Primary: rgba(101, 85, 143);
     --Schemes-Surface: #FEF7FF;
     --Border-Default-Default: #D9D9D9;
     --Grays-Gray: #8E8E93;
@@ -51,7 +51,7 @@ body, html {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 70vh;
+    height: 100%;
     width: 100%;
     flex: 1;
 }

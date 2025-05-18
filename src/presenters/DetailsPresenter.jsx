@@ -7,18 +7,18 @@ import LoadingIndicator from '../components/LoadingIndicator';
 
 const DetailsPresenter = () => {
     const dispatch = useDispatch();
-    const { id } = useParams();
+    const { animeId } = useParams();
 
     const { anime, status, error } = useSelector((state) => state.details);
 
     useEffect(() => {
-        if (id) {
-            dispatch(fetchAnimeDetails(id));
+        if (animeId) {
+            dispatch(fetchAnimeDetails(animeId));
         }
-    }, [id, dispatch]);
+    }, [animeId, dispatch]);
 
     if (status === 'loading') return <LoadingIndicator />;
-    if (status === 'failed') return <p>Error: {error}</p>;
+    if (status === 'failed') return <LoadingIndicator isLoading={false} hasError={true}/>;
 
     return <DetailsView anime={anime} />;
 };
