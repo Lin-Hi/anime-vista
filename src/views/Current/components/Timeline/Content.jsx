@@ -37,13 +37,13 @@ export default function Content({ animeListByDate, onRefsReady}){
     }
     function animeRenderCB(anime, index){
         return(
-            <BriefCard
+            anime && <BriefCard
                 key={index}
-                image={anime.coverImage}
-                title={anime.title}
-                episode={anime.episode}
-                time={anime.airingAt}
-                id={anime.id}
+                image={anime?.coverImage}
+                title={anime?.title}
+                episode={anime?.episode}
+                time={anime?.airingAt}
+                id={anime?.id}
             />
         );
     }

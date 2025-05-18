@@ -99,11 +99,11 @@ const MeActivityView = () => {
                                 }).replace(/\//g, '.'),
                                 timestamp: comment.timestamp.toDate(),
                                 commentText: comment.text,
-                                animeImage: anime.coverImage.large,
-                                animeTitle: anime.title.romaji,
-                                animeScore: (anime.averageScore / 10).toFixed(1),
+                                animeImage: anime?.coverImage.large,
+                                animeTitle: anime?.title.romaji,
+                                animeScore: (anime?.averageScore / 10).toFixed(1),
                                 likeCount: String(comment.likedUsers?.length || 0),
-                                animeId: anime.id,
+                                animeId: anime?.id,
                                 hasLiked: comment.likedUsers?.includes(currentUser.userId) || false
                             };
                         }).filter(Boolean);
@@ -137,10 +137,6 @@ const MeActivityView = () => {
     const handlePageChange = (newPage) => {
         dispatch(setActivitiesPage(newPage));
     };
-
-    // if (!currentUser) {
-    //     return <div className={styles.loading}>Please login to view your activities</div>;
-    // }
 
     if (loading) {
         return <div className={styles.errorMessage}><LoadingIndicator/></div>;

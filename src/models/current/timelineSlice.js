@@ -13,7 +13,8 @@ export function getCurrentSeason() {
 export function findMaxDate(animeList) {
     let maxDate = new Date(0);
     for (const anime of animeList) {
-        for (const edge of anime.airingSchedule.edges) {
+        if (!anime?.airingSchedule || !anime?.airingSchedule.edges) continue;
+        for (const edge of anime?.airingSchedule.edges) {
             const airingDate = new Date(edge.node.airingAt * 1000);
             if (airingDate > maxDate) {
                 maxDate = airingDate;
@@ -78,7 +79,7 @@ export const fetchAnimeTimeLine = createAsyncThunk(
                 const hasNextPage = response.data.data.Page.pageInfo.hasNextPage;
 
                 if (!hasNextPage) break;
-                allAnime = allAnime.concat(media);
+                allAnime = allAnime?.concat(media);
             }
             const seasonAnimeList = allAnime
             const maxDate = findMaxDate(seasonAnimeList);
@@ -100,7 +101,8 @@ export function groupAnimeByDate(animeList, maxDate) {
     const animeByDate = {};
 
     for (const anime of animeList) {
-        for (const edge of anime.airingSchedule.edges) {
+        if (!anime?.airingSchedule || !anime?.airingSchedule.edges) continue;
+        for (const edge of anime?.airingSchedule.edges) {
             const airingDate = new Date(edge.node.airingAt * 1000);
             if (airingDate >= today && airingDate <= maxDate) {
                 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -119,10 +121,10 @@ export function groupAnimeByDate(animeList, maxDate) {
                 }
 
                 animeByDate[dateKey].animes.push({
-                    title: anime.title.romaji,
-                    coverImage: anime.coverImage.large,
+                    title: anime?.title.romaji,
+                    coverImage: anime?.coverImage.large,
                     episode: edge.node.episode,
-                    id: anime.id,
+                    id: anime?.id,
                     airingAt: airingDate.toLocaleTimeString('en-US', {
                         hour: '2-digit',
                         minute: '2-digit',

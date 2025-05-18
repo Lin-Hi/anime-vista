@@ -102,7 +102,7 @@ export const fetchSeasonTotalCount = createAsyncThunk(
             });
 
             const pageData = response.data.data.Page;
-            total += pageData.media.length;
+            total += pageData.media?.length;
             hasNextPage = pageData.pageInfo.hasNextPage;
             page++;
         }

@@ -30,12 +30,12 @@ const Rankings = () => {
             {list.map((anime, idx) => {
                 const globalRank = (currentPage - 1) * perPage + idx + 1;
                 return (
-                    <RankingCard
-                        key={anime.id}
+                    anime && <RankingCard
+                        key={anime?.id}
                         rank={globalRank}
-                        title={anime.title?.romaji ?? 'No Title'}
-                        image={anime.coverImage?.large ?? ''}
-                        score={anime.averageScore ?? 'N/A'}
+                        title={anime?.title?.romaji ?? 'No Title'}
+                        image={anime?.coverImage?.large ?? ''}
+                        score={anime?.averageScore ?? 'N/A'}
                         color={getHeaderColor(globalRank)}
                     />
                 );

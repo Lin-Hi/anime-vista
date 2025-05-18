@@ -55,10 +55,10 @@ export default function CurrentPresenter() {
     }, [currentPage, isTimeline, dispatch]);
 
     useEffect(() => {
-        if (isTimeline && groupedAnime.length > 0) {
+        if (isTimeline && groupedAnime?.length > 0) {
             const animePerPage = 10;
             const start = (currentPage - 1) * animePerPage;
-            setAnimeListByDate(groupedAnime.slice(start, start + animePerPage));
+            setAnimeListByDate(groupedAnime?.slice(start, start + animePerPage));
         }
     }, [groupedAnime, currentPage, isTimeline]);
 

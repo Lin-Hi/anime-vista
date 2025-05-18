@@ -25,17 +25,17 @@ const PopularityList = () => {
         <div>
             <div className={styles.popularityList}>
                 {list.map((anime) => (
-                    <PopularityListItem
-                        key={anime.id}
+                    anime && <PopularityListItem
+                        key={anime?.id}
                         anime={{
-                            id: anime.id,
-                            title: anime.title.romaji,
-                            image: anime.coverImage.large,
-                            category: `${anime.genres[0] || 'Unknown'} • ${anime.startDate.year}-${anime.startDate.month}-${anime.startDate.day}`,
-                            description: anime.description?.length > 500
-                                ? anime.description.slice(0, 1000) + '...'
-                                : anime.description,
-                            rating: Math.round((anime.averageScore || 0) / 20),
+                            id: anime?.id || 'N/A',
+                            title: anime?.title.romaji || 'N/A',
+                            image: anime?.coverImage.large,
+                            category: `${anime?.genres[0] || 'Unknown'} • ${anime?.startDate.year}-${anime?.startDate.month}-${anime?.startDate.day} || 'N/A'`,
+                            description: (anime?.description?.length > 500
+                                ? anime?.description.slice(0, 1000) + '...'
+                                : anime?.description) || 'N/A',
+                            rating: Math.round((anime?.averageScore || 0) / 20) || 'N/A',
                         }}
                     />
                 ))}

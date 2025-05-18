@@ -16,21 +16,21 @@ const CharacterCard = ({nativeName, fullName, image, role, cv}) => {
             <div className={styles.textBlock}>
                 <div className={styles.nameBlock}>
                     <div className={styles.nativeName}>
-                        {nativeName}
+                        {nativeName || 'N/A'}
                     </div>
                     <div className={styles.fullName}>
-                        {fullName}
+                        {fullName || 'N/A'}
                     </div>
                 </div>
 
                 <div className={styles.detail}>
                     <strong>
-                        {role}
+                        {role || 'N/A'}
                     </strong>
                 </div>
 
                 <div className={styles.detail}>
-                    CV: {cv}
+                    CV: {cv || 'N/A'}
                 </div>
             </div>
         </div>

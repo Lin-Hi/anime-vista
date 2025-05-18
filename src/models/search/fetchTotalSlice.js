@@ -63,7 +63,7 @@ export const fetchTotalCount = createAsyncThunk(
             const media = data?.data?.Page?.media ?? [];
             const pageInfo = data?.data?.Page?.pageInfo;
 
-            totalIds = totalIds.concat(media.map((m) => m.id));
+            totalIds = totalIds.concat(media.map((m) => m?.id));
             hasNextPage = pageInfo?.hasNextPage;
             page++;
             if (page > 3) break;

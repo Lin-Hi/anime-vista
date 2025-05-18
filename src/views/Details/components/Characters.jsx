@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import styles from './Characters.module.css';
 import CharacterCard from './CharacterCard';
+import LoadingIndicator from "../../../components/LoadingIndicator.jsx";
 
-const Characters = ({ characters }) => {
+const Characters = ({characters}) => {
     const [showAll, setShowAll] = useState(false);
 
     const displayedCharacters = showAll ? characters : characters.slice(0, 6);
@@ -29,14 +30,16 @@ const Characters = ({ characters }) => {
             <div className={styles.header}>
                 <h2 className={styles.title}>Characters</h2>
                 <button className={styles.toggle} onClick={handleShowClickACB}>
-                    {showAll ? 'show less' : 'show more'}
+                    {characters.length > 6 && (showAll ? 'show less' : 'show more')}
                 </button>
             </div>
 
             <hr className={styles.divider}/>
 
             <div className={styles.grid}>
-                {displayedCharacters.map(characterCB)}
+                {displayedCharacters.length ?
+                    displayedCharacters.map(characterCB) :
+                    <LoadingIndicator isLoading={false} hasError={true} text={'Nothing found...'}/>}
             </div>
         </div>
     );

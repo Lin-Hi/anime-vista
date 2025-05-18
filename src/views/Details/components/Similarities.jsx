@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import styles from './Similarities.module.css';
 import SimilarityCard from './SimilarityCard';
+import LoadingIndicator from "../../../components/LoadingIndicator.jsx";
 
 const Similarities = ({ similarities }) => {
     const [showAll, setShowAll] = useState(false);
@@ -13,7 +14,7 @@ const Similarities = ({ similarities }) => {
 
     function similarityCardCB(similarity, index) {
         return (
-            <SimilarityCard
+            similarity.id && <SimilarityCard
                 key={index}
                 data={similarity}
                 id={index}
@@ -26,14 +27,17 @@ const Similarities = ({ similarities }) => {
             <div className={styles.header}>
                 <h2 className={styles.title}>Similar Anime</h2>
                 <button className={styles.toggle} onClick={handleShowClick}>
-                    {showAll ? 'show less' : 'show more'}
+                    {similarities.length > 5 && (showAll ? 'show less' : 'show more')}
                 </button>
             </div>
 
             <hr className={styles.divider}/>
 
             <div className={styles.grid}>
-                {visibleList.map(similarityCardCB)}
+                {visibleList.length ?
+                    visibleList.map(similarityCardCB) :
+                    <LoadingIndicator isLoading={false} hasError={true} text={'Nothing found...'}/>
+                }
             </div>
         </div>
     );

@@ -18,7 +18,7 @@ const Results = ({ results, loading, error }) => {
             {!loading && results.length !== 0 && (
                 <div className={styles.resultsGrid}>
                     {results.map((anime) => (
-                        <ResultCard key={anime.id} anime={anime}/>
+                        anime && <ResultCard key={anime?.id} anime={anime}/>
                     ))}
                 </div>
             )}

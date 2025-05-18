@@ -15,7 +15,7 @@ const Statistics = ({statistics}) => {
                         <FaStar className={styles.iconStar}/>
                         <div>
                             <div className={styles.mainText}>
-                                Rating {statistics.rating.score}%
+                                Rating {Number.isFinite(statistics.rating.score) ? statistics.rating.score + '%' : 'N/A'}
                             </div>
                             <div className={styles.subText}>
                                 {statistics.rating.prizes.map((prize, i) => (
@@ -31,7 +31,7 @@ const Statistics = ({statistics}) => {
                         <MdShowChart className={styles.iconChart}/>
                         <div>
                             <div className={styles.mainText}>
-                                Popularity {statistics.popularity.score}
+                                Popularity {Number.isFinite(statistics.popularity.score) ? statistics.popularity.score : 'N/A'}
                             </div>
                             <div className={styles.subText}>
                                 {statistics.popularity.prizes.map((prize, i) => (
@@ -46,7 +46,7 @@ const Statistics = ({statistics}) => {
                     <div className={styles.statItem}>
                         <FaRegHeart className={styles.iconHeart}/>
                         <div className={styles.mainText}>
-                            Favorites {statistics.favorites.score}
+                            Favorites {Number.isFinite(statistics.favorites.score) ? statistics.favorites.score : 'N/A'}
                         </div>
                     </div>
                 </div>

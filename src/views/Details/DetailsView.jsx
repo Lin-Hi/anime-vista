@@ -35,21 +35,23 @@ const DetailsView = ({anime}) => {
     const [introduction, setIntroduction] = useState(null);
     useEffect(() => {
         setIntroduction({
-            id: anime.id,
-            title: anime.title.romaji,
-            altTitle: anime.title.native,
-            coverImage: anime.coverImage.large,
-            isFavorite: favorites.includes(anime.id),
-            startDate: `${anime.startDate?.year}-${anime.startDate?.month}-${anime.startDate?.day}`,
-            status: capitalizeFirstLetter(anime.status),
-            nextEpisode: anime.nextAiringEpisode?.episode,
-            description: anime.description,
-            tags: filterTags(anime.tags),
+            id: anime?.id,
+            title: anime?.title.romaji,
+            altTitle: anime?.title.native,
+            coverImage: anime?.coverImage.large,
+            isFavorite: favorites.includes(anime?.id),
+            startDate: `${anime?.startDate?.year}-${anime?.startDate?.month}-${anime?.startDate?.day}`,
+            status: capitalizeFirstLetter(anime?.status),
+            nextEpisode: anime?.nextAiringEpisode?.episode,
+            description: anime?.description,
+            tags: filterTags(anime?.tags),
         })
     }, [anime, favorites.length]);
 
     function animeParams(anime) {
         function getTimeDifferenceString(targetTimestamp) {
+            if (!targetTimestamp) return null;
+
             const now = new Date();
             const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             const targetDate = new Date(targetTimestamp * 1000);
@@ -73,27 +75,27 @@ const DetailsView = ({anime}) => {
         // Popularity, Favorites, Studios, Producers, Source
         // Hashtag, Genres, Romaji, English, Native, Synonyms
         return [
-            {label: 'Airing', value: getTimeDifferenceString(anime.nextAiringEpisode?.airingAt)},
-            {label: 'Format', value: anime.format},
-            {label: 'Episodes', value: anime.episodes},
-            {label: 'Episode Duration', value: `${anime.duration} min`},
-            {label: 'Status', value: capitalizeFirstLetter(anime.status)},
-            {label: 'Start Date', value: `${anime.startDate?.year}-${anime.startDate?.month}-${anime.startDate?.day}`},
-            {label: 'End Date', value: `${anime.endDate?.year}-${anime.endDate?.month}-${anime.endDate?.day}`},
-            {label: 'Season', value: `${capitalizeFirstLetter(anime.season)} ${anime.seasonYear}`},
-            {label: 'Average Score', value: `${anime.averageScore}%`},
-            {label: 'Mean Score', value: `${anime.meanScore}%`},
-            {label: 'Popularity', value: anime.popularity},
-            {label: 'Favorites', value: anime.favourites},
-            {label: 'Studios', value: anime.studios?.nodes.slice(0, 1)?.map(studio => studio.name).join('\n')},
-            {label: 'Producers', value: anime.studios?.nodes.slice(1)?.map(producer => producer.name).join('\n')},
-            {label: 'Source', value: capitalizeFirstLetter(anime.source)},
-            {label: 'Hashtag', value: anime.hashtag},
-            {label: 'Genres', value: anime.genres?.join('\n')},
-            {label: 'Romaji', value: anime.title.romaji},
-            {label: 'English', value: anime.title.english},
-            {label: 'Native', value: anime.title.native},
-            {label: 'Synonyms', value: anime.synonyms?.join('\n')},
+            {label: 'Airing', value: getTimeDifferenceString(anime?.nextAiringEpisode?.airingAt) || 'N/A'},
+            {label: 'Format', value: anime?.format || 'N/A'},
+            {label: 'Episodes', value: anime?.episodes || 'N/A'},
+            {label: 'Episode Duration', value: anime?.duration ? `${anime?.duration} min` : 'N/A'},
+            {label: 'Status', value: capitalizeFirstLetter(anime?.status) || 'N/A'},
+            {label: 'Start Date', value: anime?.startDate ? `${anime?.startDate?.year}-${anime?.startDate?.month}-${anime?.startDate?.day}` : 'N/A'},
+            {label: 'End Date', value: anime?.endDate ? `${anime?.endDate?.year}-${anime?.endDate?.month}-${anime?.endDate?.day}` : 'N/A'},
+            {label: 'Season', value: anime?.season && anime?.seasonYear ? `${capitalizeFirstLetter(anime?.season)} ${anime?.seasonYear}` : 'N/A'},
+            {label: 'Average Score', value: anime?.averageScore ? `${anime?.averageScore}%` : 'N/A'},
+            {label: 'Mean Score', value: anime?.meanScore ? `${anime?.meanScore}%` : 'N/A'},
+            {label: 'Popularity', value: anime?.popularity || 'N/A'},
+            {label: 'Favorites', value: anime?.favourites || 'N/A'},
+            {label: 'Studios', value: anime?.studios?.nodes.slice(0, 1)?.map(studio => studio.name).join('\n') || 'N/A'},
+            {label: 'Producers', value: anime?.studios?.nodes.slice(1)?.map(producer => producer.name).join('\n') || 'N/A'},
+            {label: 'Source', value: capitalizeFirstLetter(anime?.source) || 'N/A'},
+            {label: 'Hashtag', value: anime?.hashtag || 'N/A'},
+            {label: 'Genres', value: anime?.genres?.join('\n') || 'N/A'},
+            {label: 'Romaji', value: anime?.title.romaji || 'N/A'},
+            {label: 'English', value: anime?.title.english || 'N/A'},
+            {label: 'Native', value: anime?.title.native || 'N/A'},
+            {label: 'Synonyms', value: anime?.synonyms?.join('\n') || 'N/A'},
         ];
     }
 
@@ -107,15 +109,15 @@ const DetailsView = ({anime}) => {
 
         return {
             rating: {
-                score: anime.averageScore || null,
-                prizes: anime.rankings?.filter(ranking => ranking.type === 'RATED').map(rankingCB) || [],
+                score: anime?.averageScore || 'N/A',
+                prizes: anime?.rankings?.filter(ranking => ranking.type === 'RATED').map(rankingCB) || [],
             },
             popularity: {
-                score: anime.popularity || null,
-                prizes: anime.rankings?.filter(ranking => ranking.type === 'POPULAR').map(rankingCB) || [],
+                score: anime?.popularity || 'N/A',
+                prizes: anime?.rankings?.filter(ranking => ranking.type === 'POPULAR').map(rankingCB) || [],
             },
             favorites: {
-                score: anime.favourites || null,
+                score: anime?.favourites || 'N/A',
             }
         }
     }
@@ -142,7 +144,7 @@ const DetailsView = ({anime}) => {
             }
         }
 
-        return anime.characters.edges?.map(characterEdgeCB) || []
+        return anime?.characters.edges?.map(characterEdgeCB) || []
     }
 
 
@@ -155,20 +157,20 @@ const DetailsView = ({anime}) => {
             }
         }
 
-        return anime.staff.edges?.map(staffEdgeCB) || []
+        return anime?.staff.edges?.map(staffEdgeCB) || []
     }
 
     const [similarities, setSimilarities] = useState(null);
     useEffect(() => {
-        const nodes = anime.recommendations?.nodes || [];
-        const results = nodes.map((similarity) => {
+        const nodes = anime?.recommendations?.nodes || [];
+        const results = nodes.filter(node => node.mediaRecommendation).map((similarity) => {
             const media = similarity.mediaRecommendation;
             return {
-                id: media.id,
-                image: media.coverImage.large,
-                title: media.title.romaji,
-                isFavorite: favorites.includes(media.id),
-                tags: filterTags(media.tags),
+                id: media?.id,
+                image: media?.coverImage.large,
+                title: media?.title.romaji,
+                isFavorite: favorites.includes(media?.id),
+                tags: filterTags(media?.tags),
             };
         });
 
@@ -177,7 +179,7 @@ const DetailsView = ({anime}) => {
 
     const [comments, setComments] = useState(null);
     useEffect(() => {
-        const unsubscribe = listenToComments(anime.id, (commentList) => {
+        const unsubscribe = listenToComments(anime?.id, (commentList) => {
             setComments({
                 userInfo: { isLogin: isLoggedIn() },
                 comments: commentList
@@ -208,7 +210,7 @@ const DetailsView = ({anime}) => {
             <div className={styles.bottom}>
                 {comments && (
                     <div className={styles.bottom}>
-                        <Comments animeId={anime.id} comments={comments}/>
+                        <Comments animeId={anime?.id} comments={comments}/>
                     </div>
                 )}
             </div>

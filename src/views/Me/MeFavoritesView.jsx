@@ -107,12 +107,13 @@ const MeFavouriteView = () => {
     <div className={styles.container}>
       <div className={styles.cardsGrid}>
         {animeList.map(anime => (
+            anime &&
           <FavoriteCard
-            key={anime.id}
-            id={anime.id}
-            image={anime.coverImage.large}
-            title={anime.title.romaji}
-            genres={anime.genres}
+            key={anime?.id}
+            id={anime?.id}
+            image={anime?.coverImage.large}
+            title={anime?.title.romaji}
+            genres={anime?.genres}
           />
         ))}
       </div>
