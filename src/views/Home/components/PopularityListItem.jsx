@@ -34,7 +34,7 @@ const PopularityListItem = ({ anime }) => {
                 <span className={styles.category}>{anime?.category}</span>
                 <p
                     className={styles.description}
-                    dangerouslySetInnerHTML={{ __html: anime?.description?.replace(/(<br\s*\/?>\s*){2,}/gi, '<br>') || 'N/A' }}
+                    dangerouslySetInnerHTML={{ __html: anime?.description?.replace(/(<br\s*\/?>\s*){2,}/gi, '<br>')}}
                 ></p>
             </div>
 

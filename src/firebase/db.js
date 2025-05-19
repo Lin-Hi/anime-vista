@@ -16,6 +16,7 @@ import {
 import {db} from "./config.js"
 import {getCurrentUser} from "./auth.js";
 import {useEffect, useState} from "react";
+import {fetchAnimeDataBatch, setActivitiesTotalPages} from "../models/me/meSlice.js";
 
 function formatDate(date) {
     const pad = (n) => n.toString().padStart(2, '0');
@@ -184,6 +185,108 @@ function useUserFavorites() {
     return favorites;
 }
 
+function listenToUserInfoByNumber(userNumber, onData) {
+    const usersRef = collection(db, 'users');
+    const q = query(usersRef, where('hashedUserId', '==', userNumber));
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) {
+            console.warn("No user found for number:", userNumber);
+            onData(null);
+            return;
+        }
+
+        const doc = snapshot.docs[0];
+        const data = doc.data();
+        onData({
+            userId: data.userId,
+            name: data.username || 'Guest User',
+            avatar: data.avatar,
+            introduction: data.introduction || '',
+            favorites: data.favorites || [],
+        });
+    });
+
+    return unsubscribe;
+}
+
+function listenToUserActivities(userId, currentPage, itemsPerPage, dispatch, callback) {
+    const commentsRef = collection(db, 'comments');
+    const q = query(commentsRef, where('userId', '==', userId));
+
+    let loadingSnapshot = false;
+
+    const unsubscribe = onSnapshot(q, async (querySnapshot) => {
+        if (loadingSnapshot) return;
+        loadingSnapshot = true;
+
+        try {
+            if (querySnapshot.empty) {
+                callback([]);
+                return;
+            }
+
+            const userData = await getUserById(userId);
+
+            const comments = querySnapshot.docs.map(doc => ({
+                id: doc.id,
+                ...doc.data()
+            }));
+
+            const animeIds = Array.from(new Set(comments.map(c => c.animeId)));
+            const animeListResult = await dispatch(fetchAnimeDataBatch(animeIds));
+            const animeList = animeListResult?.payload;
+            const animeMap = Object.fromEntries(animeList.map(media => [media.id, media]));
+
+            const activities = comments
+                .map(comment => {
+                    const anime = animeMap[comment.animeId];
+                    if (!anime) return null;
+
+                    return {
+                        id: comment.id,
+                        userAvatar: userData?.avatar || '',
+                        username: userData?.username || 'Anonymous',
+                        date: comment.timestamp.toDate().toLocaleDateString('en-US', {
+                            year: 'numeric', month: '2-digit', day: '2-digit'
+                        }).replace(/\//g, '.'),
+                        timestamp: comment.timestamp.toDate(),
+                        commentText: comment.text,
+                        animeImage: anime.coverImage.large,
+                        animeTitle: anime.title.romaji,
+                        animeScore: (anime.averageScore / 10).toFixed(1),
+                        likeCount: String(comment.likedUsers?.length || 0),
+                        animeId: anime.id,
+                        hasLiked: comment.likedUsers?.includes(userId) || false
+                    };
+                })
+                .filter(Boolean)
+                .sort((a, b) => b.timestamp - a.timestamp);
+
+            const totalItems = activities.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            dispatch(setActivitiesTotalPages(totalPages));
+
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+
+            callback(activities.slice(start, end));
+        } finally {
+            loadingSnapshot = false;
+        }
+    });
+
+    return unsubscribe;
+}
+
+async function updateUserProfile(userId, {username, introduction}) {
+    const userRef = doc(db, 'users', userId);
+    await updateDoc(userRef, {
+        username: username.trim(),
+        introduction: introduction.trim()
+    });
+}
+
 
 // export all
 export {
@@ -198,5 +301,8 @@ export {
     likeComment,
     unlikeComment,
     useUserFavorites,
-    listenToComments
+    listenToComments,
+    listenToUserInfoByNumber,
+    listenToUserActivities,
+    updateUserProfile
 }

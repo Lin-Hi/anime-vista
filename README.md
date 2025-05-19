@@ -38,6 +38,24 @@ After cloning the repository, run the following commands in the project root dir
 - `npm install`: Installs all project dependencies listed in [`package.json`](./package.json)
 - `npm run dev`: Starts the local development server. You can view the project at `http://localhost:5173/`
 
+If you see an error message like the one below in your console, it's because the project is running locally without the
+SSR-related server started. This is expected behavior and does **NOT** affect the normal functionality of the project.
+For other ways to run the project, please refer to the [dev-guide](docs/dev-guide/README.zh-CN.md) documentation.
+
+```txt
+Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+```
+
 ## 🖍️ Frontend Design
 
 The frontend project design prototype is created
@@ -51,13 +69,12 @@ For more detailed designs and usage instructions, please refer to the documents 
 |                    Topic                    | Description                                                                                        |
 |:-------------------------------------------:|:---------------------------------------------------------------------------------------------------|
 | [architecture](docs/architecture/README.md) | Overview of project architecture, explanation of MVC/MVP, responsibilities of View/Presenter/Model |
-|                 components                  | Introduction to main components, file paths, usage, and reusable components                        |
-|                    state                    | Redux state structure, responsibilities and data structures of each slice                          |
-|          [api](docs/api/README.md)          | Communication with backend API (fetch wrapper, common API patterns)                                |
+|        [state](docs/state/README.md)        | Redux state structure, responsibilities and data structures of each slice                          |
+|          [api](docs/api/README.md)          | Backend API introduction, communication, and Postman guidance                                      |
 |     [firebase](docs/firebase/README.md)     | Firebase configuration: usage of auth and firestore                                                |
 |      [routing](docs/routing/README.md)      | Page routing structure (React Router usage and paths of each page)                                 |
 |    [dev-guide](docs/dev-guide/README.md)    | How to start the project, debugging, commit conventions, branching strategy, etc.                  |
-| [contribution](docs/contribution/README.md) | Responsibilities and development progress of team member                                           |
+| [contribution](docs/contribution/README.md) | Responsibilities and development of team member                                                    |
 
 ## 🛠️ Tech Stack
 
@@ -74,3 +91,14 @@ For more detailed designs and usage instructions, please refer to the documents 
 |         UI Design         | Figma                                  |
 |        Deployment         | Firebase Hosting + Cloud Functions     |
 | Cloud Runtime Environment | Google Cloud Run (invoked by Firebase) |
+
+## Third-Party Component Library
+
+This project uses the [Material UI](https://mui.com/material-ui/) component library for implementing some features. Selected examples are as follows:
+
+1. Icon buttons used in the left sidebar and the user profile button in the top right corner
+   ![icons.png](docs/grading/assets/icons.png)
+
+2. All top pop-up notifications, including alert-type and success-type pop-ups shown in the following two images:
+   ![hint-alert.png](docs/grading/assets/hint-alert.png)
+   ![hint-success.png](docs/grading/assets/hint-success.png)

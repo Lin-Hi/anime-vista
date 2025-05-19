@@ -49,30 +49,4 @@
 | 杨若桐 | Search（3.5）<br> Me（3.5）                           | -                                     | 7  |
 | 刘政昊 | Current（4）<br> Login/Register（1.5）<br> About（1.5） | -                                     | 7  |
 
-## 📊 任务进度跟踪
-
-- 曾宪清
-  - [x] 首页 v1 完成，通过审核
-    - 完成全局组件 TopBar、SideBar
-    - root.jsx 内完成全局布局
-    - Home 页面当前热门可从 AniList API 获取数据
-
-- 林雨航
-  - [x] React Router v7 - Framework mode 配置完成
-  - [x] 本地 SSR 测试完成
-  - [x] Firebase deployment 完成
-  - [x] SSR 部署完成，删除本地 SSR 测试文件（`server.js`）
-  - [x] 更新 router 和 firebase 相关文档及项目文件结构
-
-- 杨若桐
-  - [x] AniList API 资料收集，待补充（2025年4月14日：已更新 api md，待审核）
-  - [ ] Search 页面 v1 完成，待审核
-
-- 刘政昊
-  - [ ] Login 页面及 Firebase Auth v1 完成，待审核
-
-## 📌 后续说明
-
-如有任务调整、页面合并、额外功能增加，请及时更新此文档并在团队会议中同步。  
-文档更新时间：`2025-04-14`
 

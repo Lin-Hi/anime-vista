@@ -32,6 +32,7 @@ const Rankings = () => {
                 return (
                     anime && <RankingCard
                         key={anime?.id}
+                        id={anime?.id}
                         rank={globalRank}
                         title={anime?.title?.romaji ?? 'No Title'}
                         image={anime?.coverImage?.large ?? ''}

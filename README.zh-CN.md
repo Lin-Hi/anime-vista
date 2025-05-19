@@ -32,6 +32,24 @@ HTML 内容，减少白屏等待，更适合在生产环境中部署。
 - `npm install`：读取 [`package.json`](./package.json) 文件，自动安装项目所需的全部依赖库
 - `npm run dev`：启动本地开发服务器，访问 `http://localhost:5173/` 即可查看项目
 
+如果您的控制台出现类似以下的报错，这是由于项目仅在本地运行、未启动 SSR
+相关服务器。此为正常现象，该报错并不影响项目正常功能。其余运行项目方式请参见 [dev-guide](docs/dev-guide/README.zh-CN.md)
+文档。
+
+```txt
+Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+```
+
 ## 🖍️ 前端设计
 
 前端项目设计原型使用 [Figma](https://www.figma.com/design/LSyIJwZJsdOqOMlyL1aEfy/DH2642-Project?t=gBtJhullMivhXG3n-0)
@@ -44,13 +62,12 @@ HTML 内容，减少白屏等待，更适合在生产环境中部署。
 |                        主题                         | 内容简洁                                          |
 |:-------------------------------------------------:|:----------------------------------------------|
 | [architecture](docs/architecture/README.zh-CN.md) | 项目架构概述、MVC/MVP解释、各层职责（View/Presenter/Model）说明 |
-|                    components                     | 主要组件介绍，文件路径、用途说明，复用组件说明                       |
-|                       state                       | Redux 状态结构、每个 slice 的职责与数据结构说明                |
-|          [api](docs/api/README.zh-CN.md)          | 与后端 API 的通信方式（包括 fetch 封装、常见接口结构）             |
+|         [state](docs/api/README.zh-CN.md)         | Redux 状态结构、每个 slice 的职责与数据结构说明                |
+|         [api](docs/state/README.zh-CN.md)         | 后端 API 介绍、通信方式、Postman 使用教程                   |
 |     [firebase](docs/firebase/README.zh-CN.md)     | Firebase 配置说明：auth、firestore使用方式              |
 |      [routing](docs/routing/README.zh-CN.md)      | 页面路由结构说明（React Router使用方式、各页面路径）              |
 |    [dev-guide](docs/dev-guide/README.zh-CN.md)    | 如何启动项目、调试、提交规范、分支策略等开发者说明                     |
-| [contribution](docs/contribution/README.zh-CN.md) | 各开发者的分工和进度                                    |
+| [contribution](docs/contribution/README.zh-CN.md) | 各开发者的分工                                       |
 
 ## 🛠️ 技术栈
 
@@ -60,10 +77,20 @@ HTML 内容，减少白屏等待，更适合在生产环境中部署。
 | SPA 路由 | React Router                       |
 | 服务端渲染  | React Router SSR + Express         |
 |  状态管理  | Redux Toolkit                      |
-|  表单管理  | React Hook Form                    |
 |  持久化   | Firebase Firestore                 |
 |  用户认证  | Firebase Authentication            |
 |  接口通信  | Fetch API                          |
 | UI 设计  | Figma                              |
 |  部署方式  | Firebase Hosting + Cloud Functions |
 | 云运行环境  | Google Cloud Run（由 Firebase 调用）    |
+
+## 第三方组件库
+
+本项目使用了 [Material UI](https://mui.com/material-ui/) 组件库实现部分内容，现摘取部分如下：
+
+1. 左侧侧边栏使用的按钮图标、右上角用户个人中心的按钮
+![icons.png](docs/grading/assets/icons.png)
+
+2. 所有顶部弹窗，以下两张图列举了 alert 类型 与 success 类型的弹窗
+![hint-alert.png](docs/grading/assets/hint-alert.png)
+![hint-success.png](docs/grading/assets/hint-success.png)

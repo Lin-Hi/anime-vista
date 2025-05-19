@@ -31,7 +31,7 @@ const PopularityList = () => {
                             id: anime?.id || 'N/A',
                             title: anime?.title.romaji || 'N/A',
                             image: anime?.coverImage.large,
-                            category: `${anime?.genres[0] || 'Unknown'} • ${anime?.startDate.year}-${anime?.startDate.month}-${anime?.startDate.day} || 'N/A'`,
+                            category: `${anime?.genres[0] || 'Unknown'} • ${anime?.startDate.year}-${anime?.startDate.month}-${anime?.startDate.day}`,
                             description: (anime?.description?.length > 500
                                 ? anime?.description.slice(0, 1000) + '...'
                                 : anime?.description) || 'N/A',

@@ -1,4 +1,44 @@
-import { createSlice } from '@reduxjs/toolkit';
+import {createAsyncThunk, createSlice} from '@reduxjs/toolkit';
+import axios from "axios";
+
+const query = `
+    query ($ids: [Int]) {
+      Page(perPage: 50) {
+        media(id_in: $ids, type: ANIME) {
+          id
+          title { romaji }
+          coverImage { large }
+          description
+          averageScore
+          episodes
+          status
+          genres
+        }
+      }
+    }
+`;
+
+export const fetchAnimeDataBatch = createAsyncThunk(
+    'me/fetchAnimeDataBatch',
+    async (ids) => {
+      const response = await axios.post(
+          'https://graphql.anilist.co',
+          {
+            query: query,
+            variables: { ids: ids },
+          },
+          {
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+          }
+      );
+
+      return response.data.data.Page.media;
+    }
+);
+
 
 const initialState = {
   favorites: {

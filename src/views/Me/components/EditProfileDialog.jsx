@@ -9,10 +9,7 @@ import {
   Alert,
   styled
 } from '@mui/material';
-import { doc, updateDoc, collection, query, where, getDocs } from 'firebase/firestore';
-import { db } from '../../../firebase/config';
-import Snackbar from '@mui/material/Snackbar';
-
+import {updateUserProfile} from "../../../firebase/db.js";
 
 // 自定义样式组件
 const StyledDialog = styled(Dialog)({
@@ -45,22 +42,22 @@ const StyledButton = styled(Button)({
   }
 });
 
-const EditProfileDialog = ({ open, onClose, currentUser, onProfileUpdate }) => {
-  const [username, setUsername] = useState(currentUser?.name || '');
-  const [introduction, setIntroduction] = useState(currentUser?.introduction || '');
+const EditProfileDialog = ({ open, onClose, userInfo, onProfileUpdate }) => {
+  const [usernameInput, setUsernameInput] = useState(userInfo?.name || '');
+  const [introductionInput, setIntroductionInput] = useState(userInfo?.introduction || '');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (open) {
-      setUsername(currentUser?.name || '');
-      setIntroduction(currentUser?.introduction || '');
+      setUsernameInput(userInfo?.name || '');
+      setIntroductionInput(userInfo?.introduction || '');
       setError('');
     }
-  }, [open, currentUser]);
+  }, [open, userInfo]);
 
   const handleSubmit = async () => {
-    if (!username.trim()) {
+    if (!usernameInput.trim()) {
       setError('Username cannot be empty');
       return;
     }
@@ -70,18 +67,13 @@ const EditProfileDialog = ({ open, onClose, currentUser, onProfileUpdate }) => {
 
     try {
       // Update user profile in Firebase
-      const userRef = doc(db, 'users', currentUser.userId);
-      await updateDoc(userRef, {
-        username: username.trim(),
-        introduction: introduction.trim()
+      await updateUserProfile(userInfo.userId, {
+        username: usernameInput,
+        introduction: introductionInput
       });
 
-      // Update local state
-      onProfileUpdate({
-        ...currentUser,
-        name: username.trim(),
-        introduction: introduction.trim()
-      });
+      // show success
+      onProfileUpdate();
 
       onClose();
     } catch (error) {
@@ -93,7 +85,7 @@ const EditProfileDialog = ({ open, onClose, currentUser, onProfileUpdate }) => {
   };
 
   return (
-    <StyledDialog 
+    <StyledDialog
       open={open} 
       onClose={onClose} 
       maxWidth="sm" 
@@ -131,8 +123,8 @@ const EditProfileDialog = ({ open, onClose, currentUser, onProfileUpdate }) => {
           label="Username"
           type="text"
           fullWidth
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          value={usernameInput}
+          onChange={(e) => setUsernameInput(e.target.value)}
           disabled={loading}
           sx={{ mb: 2 }}
         />
@@ -142,8 +134,8 @@ const EditProfileDialog = ({ open, onClose, currentUser, onProfileUpdate }) => {
           multiline
           rows={4}
           fullWidth
-          value={introduction}
-          onChange={(e) => setIntroduction(e.target.value)}
+          value={introductionInput}
+          onChange={(e) => setIntroductionInput(e.target.value)}
           disabled={loading}
           placeholder="Tell us about yourself!"
         />

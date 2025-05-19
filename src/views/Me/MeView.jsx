@@ -9,16 +9,14 @@ import {hashUidToNumber} from "../../firebase/db.js";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import EditIcon from '@mui/icons-material/Edit';
+import {getCurrentUser} from "../../firebase/auth.js";
 
-const MeView = ({ userInfo, favorites = [], activeTab = 'favorites', onTabChange }) => {
-  const [currentTab, setCurrentTab] = useState(activeTab);
+const MeView = ({ userInfo, activeTab = 'favorites', onTabChange }) => {
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
-  const [currentUserInfo, setCurrentUserInfo] = useState(userInfo);
-    const [showSuccess, setShowSuccess] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
 
-    const handleTabChange = (tab) => {
-    setCurrentTab(tab);
-    if (onTabChange) onTabChange(tab);
+  const handleTabChange = (tab) => {
+      onTabChange(tab);
   };
 
   const handleEditClick = () => {
@@ -29,45 +27,47 @@ const MeView = ({ userInfo, favorites = [], activeTab = 'favorites', onTabChange
     setIsEditDialogOpen(false);
   };
 
-  const handleProfileUpdate = (updatedUser) => {
-    setCurrentUserInfo(updatedUser);
+  const handleProfileUpdate = () => {
     setShowSuccess(true);
   };
 
   return (
     <div className={styles.mainContainer}>
-      
+
       {/* 背景图片 */}
-      <img 
+      <img
         className={styles.backgroundImage}
         src={background}
         alt="background"
       />
 
       {/* 编辑按钮 */}
-      <div className={styles.editButtonContainer} onClick={handleEditClick}>
-        <div className={styles.editIconContainer}>
-          <EditIcon  fontSize="small"/>
+      {userInfo.userId === getCurrentUser().userId &&
+        <div className={styles.editButtonContainer} onClick={handleEditClick}>
+          <div className={styles.editIconContainer}>
+            <EditIcon  fontSize="small"/>
+          </div>
+          <div style={{ width: 36, textAlign: 'center' }}>
+            <span className={styles.editText}>Edit</span>
+          </div>
         </div>
-        <div style={{ width: 36, textAlign: 'center' }}>
-          <span className={styles.editText}>Edit</span>
-        </div>
-      </div>
+      }
+
 
       {/* 用户信息展示 */}
       <div className={styles.userProfileSection}>
         <img
           className={styles.userAvatar}
-          src={currentUserInfo.avatar? currentUserInfo.avatar : defaultAvatar}
+          src={userInfo.avatar? userInfo.avatar : defaultAvatar}
           alt="user profile"
         />
         <div className={styles.userInfoText}>
           <span className={styles.userGreeting}>
-            Hi, {currentUserInfo.name}  (oﾟ▽ﾟ)o <br />
+            Hi, {userInfo.name}  (oﾟ▽ﾟ)o <br />
           </span>
           <span className={styles.userDetails}>
-            ID: {hashUidToNumber(currentUserInfo.userId)} <br /><br />
-            {currentUserInfo.introduction || "Introduce about yourself!"}
+            ID: {hashUidToNumber(userInfo.userId)} <br /><br />
+            {userInfo.introduction || "Introduce about yourself!"}
           </span>
         </div>
       </div>
@@ -75,15 +75,15 @@ const MeView = ({ userInfo, favorites = [], activeTab = 'favorites', onTabChange
       {/* 标签切换 */}
       <div className={styles.tabNavigation}>
         <div className={styles.tabList}>
-          <button 
-            className={`${styles.tabItem} ${currentTab === 'favorites' ? styles.activeTab : styles.inactiveTab}`}
+          <button
+            className={`${styles.tabItem} ${activeTab === 'favorites' ? styles.activeTab : styles.inactiveTab}`}
             onClick={() => handleTabChange('favorites')}
           >
             Favorites
           </button>
 
-          <button 
-            className={`${styles.tabItem} ${currentTab === 'activities' ? styles.activeTab : styles.inactiveTab}`}
+          <button
+            className={`${styles.tabItem} ${activeTab === 'activities' ? styles.activeTab : styles.inactiveTab}`}
             onClick={() => handleTabChange('activities')}
           >
             Activities
@@ -92,15 +92,15 @@ const MeView = ({ userInfo, favorites = [], activeTab = 'favorites', onTabChange
         <div className={styles.dividerLine} />
       </div>
 
-        {currentTab === 'favorites'
-          ? <MeFavouriteView favorites={favorites} />
-          : <MeActivityView userInfo={currentUserInfo} />
+        {activeTab === 'favorites'
+          ? <MeFavouriteView favorites={userInfo.favorites} />
+          : <MeActivityView userId={userInfo.userId} />
         }
 
       <EditProfileDialog
         open={isEditDialogOpen}
         onClose={handleEditClose}
-        currentUser={currentUserInfo}
+        userInfo={userInfo}
         onProfileUpdate={handleProfileUpdate}
       />
         <Snackbar

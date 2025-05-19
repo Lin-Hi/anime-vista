@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import MeView from '../views/Me/MeView';
-import {getUserByNumber} from "../firebase/db.js";
+import {getUserByNumber, listenToUserInfoByNumber} from "../firebase/db.js";
 import LoadingIndicator from "../components/LoadingIndicator.jsx";
 
 const MePresenter = () => {
@@ -15,31 +15,13 @@ const MePresenter = () => {
     const userNumber = parseInt(params.userNumber, 10);
 
   useEffect(() => {
-    const fetchUserData = async () => {
-      const user = await getUserByNumber(userNumber);
-      const userId = user.userId;
-      if (!userId) return;
+    const unsubscribe = listenToUserInfoByNumber(userNumber, (data) => {
+      if (data) setUserInfo(data);
+    });
 
-      try {
-        const userRef = doc(db, 'users', userId);
-        const userSnap = await getDoc(userRef);
-        
-        if (userSnap.exists()) {
-          const userData = userSnap.data();
-          setUserInfo({
-            userId: userId,
-            name: userData.username || 'Guest User',
-            avatar: userData.avatar,
-            introduction: userData.introduction || ''
-          });
-        }
-      } catch (error) {
-        console.error('Error fetching user data:', error);
-      }
-    };
-
-    fetchUserData();
+    return () => unsubscribe(); // 清理监听器
   }, [userNumber]);
+
 
   if (!userInfo) {
     return <LoadingIndicator />;

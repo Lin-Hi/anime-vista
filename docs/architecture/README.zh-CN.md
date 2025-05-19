@@ -25,7 +25,13 @@ anime-vista/
 │   │   └── ...
 │   ├── contribution/
 │   │   └── ...
-│   └── dev-guide/
+│   ├── dev-guide/
+│   │   └── ...
+│   ├── firebase/
+│   │   └── ...
+│   ├── routing/
+│   │   └── ...
+│   └── state/
 │       └── ...
 ├── functions/
 │   ├── build/
@@ -35,19 +41,16 @@ anime-vista/
 │   ├── index.js
 │   └── package.json
 ├── public/
-│   └── vite.svg
+│   └── ...
 ├── scripts/
 │   └── copySSR.mjs
 ├── src/
 │   ├── app/
 │   │   └── store.js
 │   ├── assets/
-│   │   └── loading.gif
+│   │   └── ...
 │   ├── components/
-│   │   ├── card/
-│   │   │   └── ...
-│   │   └── layout/
-│   │       └── ...
+│   │   └── ...
 │   ├── firebase/
 │   │   └── ...
 │   ├── models/
@@ -61,6 +64,8 @@ anime-vista/
 │   │   │   └── ...
 │   │   ├── home/
 │   │   │   └── ...
+│   │   ├── me/
+│   │   │   └── ...
 │   │   ├── rank/
 │   │   │   └── ...
 │   │   ├── search/
@@ -71,10 +76,11 @@ anime-vista/
 │   │   └── ...
 │   ├── routes/
 │   │   ├── entry.client.jsx
+│   │   ├── entry.server.jsx
 │   │   ├── root.jsx
-│   │   └── routes.jsx
+│   │   └── routes.js
 │   ├── styles/
-│   │   └── global.css
+│   │   └── ...
 │   └── views/
 │       ├── About/
 │       │   └── ...
@@ -104,6 +110,7 @@ anime-vista/
 ├── react-router.config.js
 ├── README.md
 ├── README.zh-CN.md
+├── server.js
 └── vite.config.js
 ```
 
@@ -299,7 +306,10 @@ import loading from '../assets/loading.gif';
 
 #### 📁 `src/styles/`
 
-全局样式，仅包含一个文件 [`global.css`](../../src/styles/global.css)。
+全局样式，内含文件：
+
+- [`global.css`](../../src/styles/global.css)：全局样式
+- [`LoginRegister.css`](../../src/styles/LoginRegister.css)：由于登录和注册界面共用一个 Presenter、其样式被两个 View 共享，故将其亦置于该全局样式目录下
 
 #### 📁 `src/views/`
 
@@ -362,5 +372,6 @@ import loading from '../assets/loading.gif';
 | [`react-router.config.js`](../../react-router.config.js) | React Router 配置文件，用于自定义路由构建逻辑（如定义入口文件、SSR 模式、构建路径等）              |
 | [`README.md`](../../README.md)                           | 项目说明文档，介绍项目用途、运行方式、使用技术等（对外/对内说明）                                |
 | [`README.zh-CN.md`](../../README.zh-CN.md)               | 中文版项目说明文档，方便中文用户理解项目结构和使用方式，内容与 `README.md` 英文版相对应               |
+| [`server.js`](../../server.js)                           | 用于本地测试 SSR 功能，无需部署至云端，可通过 `npm start` 命令直接启动                     |
 | [`vite.config.js`](../../vite.config.js)                 | Vite 构建工具的配置文件，配置别名、代理、插件等内容                                     |
 
