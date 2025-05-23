@@ -16,10 +16,10 @@
 在本项目中，前端与后端的通信主要分为以下两种类型：
 
 - 公共 API：使用第三方服务 [AniList](https://anilist.co/) 提供的数据，主要用于获取动漫的公共信息，如番剧详情、排行榜、搜索结果等
-  - [AniList 官方指南](https://docs.anilist.co/guide/introduction)
-  - [AniList API 参考文档](https://docs.anilist.co/reference/)
+    - [AniList 官方指南](https://docs.anilist.co/guide/introduction)
+    - [AniList API 参考文档](https://docs.anilist.co/reference/)
 
-- 私有 API：与项目组 Firestore 数据库通信的私有 API，用于获取与用户相关的信息，如收藏、动态、密码等（待补充）
+- 私有 API：与项目组 Firestore 数据库通信的私有 API，用于获取与用户相关的信息，如收藏、动态等
 
 ## 3. 公共 API
 
@@ -48,7 +48,7 @@ AniList 提供的 API 使用 **GraphQL** 协议进行通信，GraphQL 是一种�
       "variables": { ... }
     }
     ```
-    `query` 字段为必填项，`variables` 字段为可选项，具体内容见 <a href='#title-3-3'>3.3</a>。
+  `query` 字段为必填项，`variables` 字段为可选项，具体内容见 <a href='#title-3-3'>3.3</a>。
 
 ### 3.2 Postman 支持 GraphQL 请求
 
@@ -81,9 +81,9 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
 以下是使用公共 API 的页面、功能描述及对应的 GraphQL `query` 和 `variables` 参数样例：
 
 - Current Season – List：获取所有当前季度新番
-    <details open>
+    <details>
     <summary>query</summary>
-    
+
     ```
     query {
         Page(page: 1, perPage: 50) {
@@ -107,9 +107,9 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     ```
     </details>
 
-    <details open>
+    <details>
     <summary>variables</summary>
-    
+
     ```
     {
         "page": 1,
@@ -164,10 +164,10 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     </details>
 
     - 注：获取结果后需自行排序
-    - demo: [testTimeline.html](example/testTimeline.html)
+    - demo: [testCurrentSeason.html](example/testCurrentSeason.html)
 
 - Home ：获取热门番剧
-    <details open>
+    <details>
     <summary>query</summary>
 
     ```
@@ -197,7 +197,7 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     ```
     </details>
 
-    <details open>
+    <details>
     <summary>variables</summary>
 
     ```
@@ -206,7 +206,6 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     </details>
 
 
-    
 - Search：根据用户条件搜索番剧
     <details>
     <summary>query</summary>
@@ -256,7 +255,6 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     ```
     </details>
 
-
     <details>
     <summary>筛选条件取值范围</summary>
 
@@ -304,12 +302,13 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
         - HIATUS（暂停中）
 
     </details>
+
     - demo: [testSearch.html](example/testSearch.html)
 
 - Rank ：按 Trending、Rating、Popularity 排序获取排行榜
     <details>
     <summary>query</summary>
-    
+
     ```graphql
     query ($page: Int = 1, $sort: [MediaSort]) {
         Page(page: $page, perPage: 10) {
@@ -337,21 +336,21 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
 
     <details>
     <summary>variables</summary>
-    
+
     ```json
     { "page": 1, "sort": ["TRENDING_DESC"] }
     ```
-  
-    数组内仅有一个元素，三者之一：`["TRENDING_DESC"]`、`["SCORE_DESC"]` 或 `["POPULARITY_DESC"]`
+
+  数组内仅有一个元素，三者之一：`["TRENDING_DESC"]`、`["SCORE_DESC"]` 或 `["POPULARITY_DESC"]`
     </details>
 
     - demo: [testRank.html](example/testRank.html)
-    
+
 - Details ：获取番剧的详细信息
     <details>
-    
+
     <summary>query</summary>
-    
+
     ```graphql
     query ($id: Int) {
         Media(id: $id) {
@@ -442,13 +441,23 @@ Postman 内置了对 GraphQL 的支持，允许在请求体中直接填写 `quer
     }
     ```
     </details>
-    
+
     <details>
     <summary>variables</summary>
-    
+
     ```json
     { "id": 16498 }
     ```
     </details>
 
     - demo: [testDetails.html](example/testDetails.html)
+
+## 4. CORS 与课程代理问题
+
+我们尝试通过课程提供的代理来访问 AniList 的 GraphQL API，但经过测试和与课程助教的沟通后确认，该代理不支持带有 JSON 请求体的
+POST 请求 —— 而这是 GraphQL 所必需的。因此，我们只能从前端直接调用该 API。
+
+在正常使用下，这种方式运行良好。然而，在快速进行多次用户交互（例如迅速应用多个筛选条件）时，偶尔会遇到 CORS 错误或 API
+的请求速率限制。由于 AniList API 有使用限制，并设置了前端应用无法控制的 CORS 头，该问题目前尚未解决。
+
+我们已就此问题与助教进行了讨论，但未获得有效的解决方案。目前应用已部署在 Firebase 上，并在大多数常规使用场景下运行正常，尽管在高负载时问题仍可能出现。

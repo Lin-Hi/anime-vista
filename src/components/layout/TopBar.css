@@ -5,6 +5,7 @@
     align-items: center;
     padding: 30px;
     background-color: #FEF7FF;
+    height: 60px;
     /*border-bottom: 1px solid #ccc;*/
 }
 
@@ -14,6 +15,7 @@
     color: #1D1B20;
     height: 60px;
     align-content: center;
+    cursor: pointer;
 }
 
 .topbar-search {
@@ -32,4 +34,22 @@
     background: none;
     border: none;
     cursor: pointer;
+    height: 60px;
+    width: 60px;
+}
+
+.user-button:hover {
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 50%;
+    height: 60px;
+    width: 60px;
+    margin-bottom: 1px;
+}
+
+user-icon {
+    font-size: 24px;
+    color: var(--Schemes-On-Surface-Variant, #49454F);
+}
+user-icon:hover {
+    padding-bottom: 1px;
 }

@@ -25,7 +25,13 @@ anime-vista/
 │   │   └── ...
 │   ├── contribution/
 │   │   └── ...
-│   └── dev-guide/
+│   ├── dev-guide/
+│   │   └── ...
+│   ├── firebase/
+│   │   └── ...
+│   ├── routing/
+│   │   └── ...
+│   └── state/
 │       └── ...
 ├── functions/
 │   ├── build/
@@ -35,19 +41,16 @@ anime-vista/
 │   ├── index.js
 │   └── package.json
 ├── public/
-│   └── vite.svg
+│   └── ...
 ├── scripts/
 │   └── copySSR.mjs
 ├── src/
 │   ├── app/
 │   │   └── store.js
 │   ├── assets/
-│   │   └── loading.gif
+│   │   └── ...
 │   ├── components/
-│   │   ├── card/
-│   │   │   └── ...
-│   │   └── layout/
-│   │       └── ...
+│   │   └── ...
 │   ├── firebase/
 │   │   └── ...
 │   ├── models/
@@ -61,6 +64,8 @@ anime-vista/
 │   │   │   └── ...
 │   │   ├── home/
 │   │   │   └── ...
+│   │   ├── me/
+│   │   │   └── ...
 │   │   ├── rank/
 │   │   │   └── ...
 │   │   ├── search/
@@ -71,10 +76,11 @@ anime-vista/
 │   │   └── ...
 │   ├── routes/
 │   │   ├── entry.client.jsx
+│   │   ├── entry.server.jsx
 │   │   ├── root.jsx
-│   │   └── routes.jsx
+│   │   └── routes.js
 │   ├── styles/
-│   │   └── global.css
+│   │   └── ...
 │   └── views/
 │       ├── About/
 │       │   └── ...
@@ -104,6 +110,7 @@ anime-vista/
 ├── react-router.config.js
 ├── README.md
 ├── README.zh-CN.md
+├── server.js
 └── vite.config.js
 ```
 
@@ -336,7 +343,6 @@ Each page has exactly one Presenter, which handles all logic for that page.
 
 #### 📁 `src/routes/`
 
-
 Centralized directory for managing all core files related to the React Router system.  
 This folder is responsible for configuring the application's page structure, entry components, and client-side
 initialization.  
@@ -354,10 +360,13 @@ It supports server-side rendering (SSR) and route preloading.
   The client entry point that mounts the React app and sets up React Router's client-side navigation.  
   Uses `hydrateRoot` to enable hydration for SSR.
 
-
 #### 📁 `src/styles/`
 
-Global styles. Only one file: [`global.css`](../../src/styles/global.css).
+Global styles, included files:
+
+- [`global.css`](../../src/styles/global.css): Global stylesheet
+- [`LoginRegister.css`](../../src/styles/LoginRegister.css): Since the login and registration interfaces share a single
+  Presenter and their styles are used by both Views, this file is also placed in the global styles directory.
 
 #### 📁 `src/views/`
 
@@ -426,4 +435,5 @@ Each page subdirectory typically contains the following:
 | [`react-router.config.js`](../../react-router.config.js) | React Router config file for custom routing logic (e.g., entry files, SSR mode, build paths)                                                          |
 | [`README.md`](../../README.md)                           | Project introduction, usage guide, tech stack                                                                                                         |
 | [`README.zh-CN.md`](../../README.zh-CN.md)               | Chinese version of the project documentation, corresponding to the English `README.md`                                                                |
+| [`server.js`](../../server.js)                           | Used for local testing of SSR functionality. Deployment to the cloud is not required; it can be started directly using the `npm start` command.       |
 | [`vite.config.js`](../../vite.config.js)                 | Vite config file (aliases, plugins, proxies, etc.)                                                                                                    |

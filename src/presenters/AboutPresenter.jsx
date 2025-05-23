@@ -1,12 +1,22 @@
+import { useEffect, useState } from 'react';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../firebase/config';
+import AboutView from '../views/About/AboutView';
+
 export default function AboutPresenter() {
-    return (
-        <div style={{
-            border: '1px solid black',
-            padding: '10px',
-            backgroundColor: '#f0f0f0',
-            width: '200px'
-        }}>
-            This is AboutPresenter
-        </div>
-    );
+    const [developers, setDevelopers] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function fetchDevelopers() {
+            const querySnapshot = await getDocs(collection(db, 'developers'));
+            const devs = querySnapshot.docs.map(doc => doc.data());
+            setDevelopers(devs);
+            setLoading(false);
+        }
+
+        fetchDevelopers();
+    }, []);
+
+    return <AboutView developers={developers} loading={loading} />;
 }
