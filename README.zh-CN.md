@@ -79,7 +79,7 @@ https://react.dev/link/hydration-mismatch
 |  状态管理  | Redux Toolkit                      |
 |  持久化   | Firebase Firestore                 |
 |  用户认证  | Firebase Authentication            |
-|  接口通信  | Fetch API                          |
+|  接口通信  | Fetch API, GraphQL                 |
 | UI 设计  | Figma                              |
 |  部署方式  | Firebase Hosting + Cloud Functions |
 | 云运行环境  | Google Cloud Run（由 Firebase 调用）    |
